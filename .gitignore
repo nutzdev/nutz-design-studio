@@ -1,0 +1,7 @@
+__pycache__/
+*.pyc
+.DS_Store
+*.tmp.png
+brand.json
+brand-config.json
+dist/

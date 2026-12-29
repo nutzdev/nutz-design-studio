@@ -1,0 +1,42 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1080 1350" width="1080" height="1350" role="img" aria-labelledby="art-title art-desc">
+  <title id="art-title">Where a tonne of steel goes</title>
+  <desc id="art-desc">Flow diagram to scale. Of 1,000 kg poured, 860 kg ships as parts, 110 kg returns to the furnace and 30 kg is lost.</desc>
+  <rect id="background" x="0" y="0" width="1080" height="1350" fill="#ECEDEA"/>
+  <g id="flow-to-scale">
+    <path id="poured-1000kg" d="M100,420H500V670H100Z" fill="#F2651D"/>
+    <path id="cut-890kg" d="M100,670H456V900H100Z" fill="#B8431E"/>
+    <path id="finished-860kg" d="M100,900H444V1040H100Z" fill="#34566F"/>
+    <path id="remelt-110kg" d="M456,669V690A84.0,84.0 0 0 0 540,774H900A84.0,84.0 0 0 0 984,690V452H940V690A40,40 0 0 1 900,730H540A40,40 0 0 1 500,690V669Z" fill="#F2651D"/>
+    <path id="remelt-arrow" d="M916,456L962,396L1008,456Z" fill="#F2651D"/>
+    <path id="lost-30kg" d="M456,899V930A24,24 0 0 0 480,954H590V966H480A36,36 0 0 1 444,930V899Z" fill="#5A6066"/>
+    <path id="dust" d="M597,948A5,5 0 0 1 607,948A5,5 0 0 1 597,948ZM606,966A6,6 0 0 1 618,966A6,6 0 0 1 606,966ZM618,952A4,4 0 0 1 626,952A4,4 0 0 1 618,952ZM602,982A4,4 0 0 1 610,982A4,4 0 0 1 602,982ZM625,972A3,3 0 0 1 631,972A3,3 0 0 1 625,972Z" fill="#5A6066"/>
+  </g>
+  <g id="ladle">
+    <path id="ladle-body" d="M70,262H530.0L500.0,424H100Z" fill="#1A1D21"/>
+    <path id="ladle-rim" d="M56,246H544V276H56Z" fill="#34566F"/>
+    <path id="ladle-lip" d="M100,412H500V426H100Z" fill="#F2651D"/>
+  </g>
+  <g id="finished-parts">
+    <path id="gear" d="M256.8,1115.7L277.5,1119L277.5,1137L256.8,1140.3ZM252.4,1153.8L267.2,1168.6L256.6,1183.2L237.9,1173.7ZM226.5,1182L229.7,1202.7L212.6,1208.3L203.1,1189.6ZM188.9,1189.6L179.4,1208.3L162.3,1202.7L165.5,1182ZM154.1,1173.7L135.4,1183.2L124.8,1168.6L139.6,1153.8ZM135.2,1140.3L114.5,1137L114.5,1119L135.2,1115.7ZM139.6,1102.2L124.8,1087.4L135.4,1072.8L154.1,1082.3ZM165.5,1074L162.3,1053.3L179.4,1047.7L188.9,1066.4ZM203.1,1066.4L212.6,1047.7L229.7,1053.3L226.5,1074ZM237.9,1082.3L256.6,1072.8L267.2,1087.4L252.4,1102.2ZM130,1128A66,66 0 0 1 262,1128A66,66 0 0 1 130,1128Z" fill="#34566F"/>
+    <path id="gear-bore" d="M171,1128A25,25 0 0 1 221,1128A25,25 0 0 1 171,1128Z" fill="#ECEDEA"/>
+    <path id="flange" d="M290,1128A78,78 0 0 1 446,1128A78,78 0 0 1 290,1128Z" fill="#1A1D21"/>
+    <path id="flange-bore" d="M336,1128A32,32 0 0 1 400,1128A32,32 0 0 1 336,1128Z" fill="#ECEDEA"/>
+    <path id="flange-bolt-holes" d="M414,1128A9,9 0 0 1 432,1128A9,9 0 0 1 414,1128ZM386.5,1175.6A9,9 0 0 1 404.5,1175.6A9,9 0 0 1 386.5,1175.6ZM331.5,1175.6A9,9 0 0 1 349.5,1175.6A9,9 0 0 1 331.5,1175.6ZM304,1128A9,9 0 0 1 322,1128A9,9 0 0 1 304,1128ZM331.5,1080.4A9,9 0 0 1 349.5,1080.4A9,9 0 0 1 331.5,1080.4ZM386.5,1080.4A9,9 0 0 1 404.5,1080.4A9,9 0 0 1 386.5,1080.4Z" fill="#ECEDEA"/>
+    <path id="bracket" d="M476,1206L476,1050L534,1050L534,1152L636,1152L636,1206Z" fill="#34566F"/>
+    <path id="bracket-holes" d="M491,1090A14,14 0 0 1 519,1090A14,14 0 0 1 491,1090ZM582,1179A14,14 0 0 1 610,1179A14,14 0 0 1 582,1179Z" fill="#ECEDEA"/>
+  </g>
+  <g id="typography">
+    <text id="headline-1" x="64" y="118" font-family="Bricolage Grotesque" font-size="86" font-weight="700" letter-spacing="-2.6" fill="#1A1D21">Where a tonne</text>
+    <text id="headline-2" x="64" y="202.3" font-family="Bricolage Grotesque" font-size="86" font-weight="700" letter-spacing="-2.6" fill="#1A1D21">of steel goes</text>
+    <text id="value-in" x="130" y="574" font-family="Bricolage Grotesque" font-size="82" font-weight="700" letter-spacing="-2.5" fill="#1A1D21">1,000 kg</text>
+    <text id="label-in" x="133" y="616" font-family="Bricolage Grotesque" font-size="34" font-weight="600" fill="#1A1D21">poured</text>
+    <text id="value-remelt" x="596" y="640" font-family="Bricolage Grotesque" font-size="60" font-weight="700" letter-spacing="-1.8" fill="#1A1D21">110 kg</text>
+    <text id="label-remelt" x="598" y="678" font-family="Bricolage Grotesque" font-size="28" font-weight="600" fill="#1A1D21">trimmed and remelted</text>
+    <text id="value-out" x="130" y="970" font-family="Bricolage Grotesque" font-size="74" font-weight="700" letter-spacing="-2.2" fill="#ECEDEA">860 kg</text>
+    <text id="label-out" x="132" y="1010" font-family="Bricolage Grotesque" font-size="30" font-weight="600" fill="#ECEDEA">shipped as parts</text>
+    <text id="value-lost" x="652" y="956" font-family="Bricolage Grotesque" font-size="60" font-weight="700" letter-spacing="-1.8" fill="#1A1D21">30 kg</text>
+    <text id="label-lost" x="654" y="994" font-family="Bricolage Grotesque" font-size="28" font-weight="600" fill="#1A1D21">lost as scale and dust</text>
+    <text id="brand" x="64" y="1290" font-family="Bricolage Grotesque" font-size="32" font-weight="700" fill="#1A1D21">Ferrow Castings</text>
+    <text id="note" x="1016" y="1290" font-family="Bricolage Grotesque" font-size="24" font-weight="500" text-anchor="end" fill="#5A6066">Ribbon widths to scale. Sample data.</text>
+  </g>
+</svg>

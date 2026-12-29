@@ -1,0 +1,16 @@
+{
+  "title": "Every lap coaches the next",
+  "fictional_brand": "Lapwing",
+  "industry": "Sports technology",
+  "mode": "geometric-abstract",
+  "idea": "The runner's trailing leg becomes the track.",
+  "use": "Vertical screen poster, 9:16",
+  "size": [
+    1080.0,
+    1920.0
+  ],
+  "review_margin": 60,
+  "files": [
+    "art.svg"
+  ]
+}

@@ -1,0 +1,20 @@
+{
+  "source_repository": "https://github.com/google/fonts",
+  "source_commit": "d50d12f162efc7bde4ce60f64b03949c56c9f317",
+  "families": {
+    "Anek Tamil": {"licence": "OFL-1.1", "licence_file": "AnekTamil-OFL.txt", "scripts": ["Latin", "Tamil"], "role": "Tamil and bilingual text and display",
+      "files": [{"file": "AnekTamil-Variable.ttf", "style": "normal", "weight": [100, 800], "stretch": [75, 125]}]},
+    "Big Shoulders": {"licence": "OFL-1.1", "licence_file": "BigShoulders-OFL.txt", "scripts": ["Latin"], "role": "Condensed display",
+      "files": [{"file": "BigShoulders-Variable.ttf", "style": "normal", "weight": [100, 900]}]},
+    "Bricolage Grotesque": {"licence": "OFL-1.1", "licence_file": "BricolageGrotesque-OFL.txt", "scripts": ["Latin"], "role": "Characterful grotesque for display and short text",
+      "files": [{"file": "BricolageGrotesque-Variable.ttf", "style": "normal", "weight": [200, 800], "stretch": [75, 100]}]},
+    "DM Mono": {"licence": "OFL-1.1", "licence_file": "DMMono-OFL.txt", "scripts": ["Latin"], "role": "Data and technical labels",
+      "files": [{"file": "DMMono-Regular.ttf", "style": "normal", "weight": [400, 400]}]},
+    "Instrument Sans": {"licence": "OFL-1.1", "licence_file": "InstrumentSans-OFL.txt", "scripts": ["Latin"], "role": "Neutral text and Swiss display",
+      "files": [{"file": "InstrumentSans-Variable.ttf", "style": "normal", "weight": [400, 700], "stretch": [75, 100]}]},
+    "Instrument Serif": {"licence": "OFL-1.1", "licence_file": "InstrumentSerif-OFL.txt", "scripts": ["Latin"], "role": "Condensed editorial serif",
+      "files": [{"file": "InstrumentSerif-Regular.ttf", "style": "normal", "weight": [400, 400]}, {"file": "InstrumentSerif-Italic.ttf", "style": "italic", "weight": [400, 400]}]},
+    "Young Serif": {"licence": "OFL-1.1", "licence_file": "YoungSerif-OFL.txt", "scripts": ["Latin"], "role": "Heavy old-style serif for warm display",
+      "files": [{"file": "YoungSerif-Regular.ttf", "style": "normal", "weight": [400, 400]}]}
+  }
+}

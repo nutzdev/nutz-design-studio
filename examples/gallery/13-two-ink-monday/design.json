@@ -1,0 +1,16 @@
+{
+  "title": "Coffee helps.",
+  "fictional_brand": "Grist",
+  "industry": "Coffee",
+  "mode": "brutalist-editorial",
+  "idea": "MONDAY is the weight on the bar.",
+  "use": "Two-ink poster, line drawing",
+  "size": [
+    1080.0,
+    1350.0
+  ],
+  "review_margin": 48,
+  "files": [
+    "art.svg"
+  ]
+}

@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1080 1350" width="1080" height="1350" role="img" aria-labelledby="art-title art-desc">
+  <title id="art-title">Noise, plugged</title>
+  <desc id="art-desc">The word NOISE in enormous black letters, broken as NO and ISE, with a pink foam ear plug pushed into the letter O.</desc>
+  <rect id="background" x="0" y="0" width="1080" height="1350" fill="#D9F04A"/>
+  <g id="lettering-noise">
+    <text id="letters-no" x="54" y="582.1" font-family="Bricolage Grotesque" font-size="745.8" font-weight="800" letter-spacing="-37.3" fill="#111111">NO</text>
+    <text id="letters-ise" x="54" y="1124.7" font-family="Bricolage Grotesque" font-size="732.4" font-weight="800" letter-spacing="-22" fill="#111111">ISE</text>
+  </g>
+  <g id="ear-plug">
+    <path id="plug-in-counter" d="M666.3,335.6A114.9,170.4 0 0 1 896,335.6A114.9,170.4 0 0 1 666.3,335.6Z" fill="#C7285E"/>
+    <path id="plug-shaft" d="M740.4,187.6L590.4,283.6L672,579.5L822,483.5Z" fill="#C7285E"/>
+    <path id="plug-end" d="M526.7,431.6A104.4,160.7 0 0 1 735.6,431.6A104.4,160.7 0 0 1 526.7,431.6Z" fill="#FF5E8E"/>
+  </g>
+  <g id="typography">
+    <text id="headline-1" x="72" y="1214" font-family="Bricolage Grotesque" font-size="60" font-weight="800" letter-spacing="-1.8" fill="#111111">Soft foam.</text>
+    <text id="headline-2" x="72" y="1274" font-family="Bricolage Grotesque" font-size="60" font-weight="800" letter-spacing="-1.8" fill="#111111">Hard stop.</text>
+    <text id="brand" x="1008" y="1274" font-family="Bricolage Grotesque" font-size="40" font-weight="800" letter-spacing="-0.8" text-anchor="end" fill="#111111">Mufl ear plugs</text>
+  </g>
+</svg>

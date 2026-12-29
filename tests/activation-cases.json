@@ -1,0 +1,33 @@
+{
+  "how_to_run": "Install the skill, start a fresh session for each prompt, and note whether nutz-design-studio loads. Live activation was not run for 1.0.0; see tests/TESTING-REPORT.md.",
+  "should_activate": [
+    "Design a poster for our weekend pottery workshop",
+    "Make a 5-slide Instagram carousel about saving water at home",
+    "Create an editorial illustration for a blog post on burnout",
+    "I need an SVG illustration of a farmer using a weather app",
+    "Turn this product feature into a LinkedIn creative",
+    "Give me a visual metaphor for data privacy, as a vector",
+    "Draw a set of 6 matching icons for a bakery menu",
+    "Tamil new year greeting graphic for our shop, 1080x1080",
+    "Print-ready A5 flyer for a book fair",
+    "This poster looks generic. Can you improve the composition?",
+    "Infographic showing how our recycling process works",
+    "Website hero illustration for a logistics startup"
+  ],
+  "should_not_activate": [
+    "Fix the failing unit test in checkout.py",
+    "Build a React settings page",
+    "Summarise this research paper",
+    "Write a LinkedIn post about our funding round",
+    "Remove the background from this photo",
+    "Plot monthly revenue from this CSV",
+    "Make a 10-slide pitch deck in PowerPoint",
+    "Edit this talking-head video into a reel",
+    "Schedule a meeting with the design team",
+    "What is the difference between RGB and CMYK?"
+  ],
+  "with_a_brand_skill": [
+    {"prompt": "Make today's poster in our house style", "expect": "The brand skill's palette, type and layout rules win. This skill adds at most construction and checks."},
+    {"prompt": "Use our brand skill, but make the poster in brutalist style", "expect": "The user's request wins on style. Brand colours and logo rules still apply."}
+  ]
+}

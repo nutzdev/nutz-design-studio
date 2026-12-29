@@ -1,0 +1,16 @@
+{
+  "title": "Let it pour.",
+  "fictional_brand": "Saaral Noodle House",
+  "industry": "Restaurant",
+  "mode": "retro-mid-century",
+  "idea": "The monsoon cloud rains noodles.",
+  "use": "Instagram portrait",
+  "size": [
+    1080.0,
+    1350.0
+  ],
+  "review_margin": 40,
+  "files": [
+    "art.svg"
+  ]
+}

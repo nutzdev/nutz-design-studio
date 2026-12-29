@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 600" width="600" height="600">
+  <rect id="background" width="600" height="600" fill="#ffffff"/>
+  <text id="clipped" x="420" y="100" font-family="Instrument Sans" font-size="60" fill="#111111">Too wide</text>
+  <text id="faint" x="60" y="200" font-family="Instrument Sans" font-size="30" fill="#c8c8c8">Hard to read</text>
+  <text id="over-a" x="60" y="320" font-family="Instrument Sans" font-size="60" fill="#111111">One line</text>
+  <text id="over-b" x="80" y="340" font-family="Instrument Sans" font-size="60" fill="#111111">Another</text>
+  <text id="edge" x="4" y="500" font-family="Instrument Sans" font-size="30" fill="#111111">Tight margin</text>
+</svg>

@@ -1,0 +1,39 @@
+{
+  "$comment": "Fictional example. Copy it into your own project, edit it there and point the skill at it. Every section except brand.name is optional.",
+  "brand": {
+    "name": "Tarn & Thistle",
+    "product": "Refillable household cleaners",
+    "industry": "Consumer goods",
+    "audience": "People setting up their first home"
+  },
+  "logo": {
+    "clear_space": "Height of the T on every side",
+    "rules": ["Never recolour", "Never place on a busy illustration"]
+  },
+  "colours": {
+    "primary": [{"name": "Tarn", "hex": "#17406D"}, {"name": "Thistle", "hex": "#B65FCF"}],
+    "secondary": [{"name": "Lichen", "hex": "#D7DE6A"}],
+    "neutral": [{"name": "Chalk", "hex": "#F7F4EC"}, {"name": "Peat", "hex": "#1C1A19"}],
+    "rules": ["Thistle covers at most a fifth of any layout"]
+  },
+  "typography": {
+    "display": {"family": "Young Serif", "weight": 400},
+    "text": {"family": "Instrument Sans", "weight": 500},
+    "tamil": {"family": "Anek Tamil", "weight": 700}
+  },
+  "voice": {
+    "tone": ["Dry", "Practical"],
+    "avoid": ["Exclamation marks", "Eco-guilt"]
+  },
+  "visual": {
+    "preferred_modes": ["hand-crafted", "retro-mid-century"],
+    "avoid": ["Leaves as a shorthand for green"]
+  },
+  "channels": {
+    "instagram_portrait": {"size": "1080x1350", "margin": 72}
+  },
+  "defaults": {
+    "call_to_action": "Find a refill shop",
+    "languages": ["en", "ta"]
+  }
+}

@@ -1,0 +1,138 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1080 1350" width="1080" height="1350" role="img" aria-labelledby="art-title art-desc">
+  <title id="art-title">Slack Water</title>
+  <desc id="art-desc">Quarter circles on a grid. Rings are solid at the top and thin to lines at the bottom, except for one stubborn diagonal.</desc>
+  <rect id="background" x="0" y="0" width="1080" height="1350" fill="#EDE3D3"/>
+  <g id="tide-grid">
+    <g id="tile-r1-c1">
+      <path id="tile-r1-c1-turn" d="M240,90A150,150 0 0 1 90,240L90,90Z" fill="#6B1D2E"/>
+    </g>
+    <g id="tile-r1-c2">
+      <path id="tile-r1-c2-turn" d="M390,240A150,150 0 0 1 240,90L390,90Z" fill="#9CC3D9"/>
+    </g>
+    <g id="tile-r1-c3">
+      <path id="tile-r1-c3-turn" d="M390,90A150,150 0 0 1 540,240L390,240Z" fill="#191A22"/>
+    </g>
+    <g id="tile-r1-c4">
+      <path id="tile-r1-c4-turn" d="M690,90A150,150 0 0 1 540,240L540,90Z" fill="#F07A35"/>
+    </g>
+    <g id="tile-r1-c5">
+      <path id="tile-r1-c5-turn" d="M690,240A150,150 0 0 1 840,90L840,240Z" fill="#6B1D2E"/>
+    </g>
+    <g id="tile-r1-c6">
+      <path id="tile-r1-c6-turn" d="M840,90A150,150 0 0 1 990,240L840,240Z" fill="#9CC3D9"/>
+    </g>
+    <g id="tile-r2-c1">
+      <path id="tile-r2-c1-turn" d="M240,390A150,150 0 0 1 90,240L207,240A33,33 0 0 0 240,273Z" fill="#191A22"/>
+    </g>
+    <g id="tile-r2-c2">
+      <path id="tile-r2-c2-ring-1" d="M240,240A300,300 0 0 1 540,540L480,540A240,240 0 0 0 240,300Z" fill="#6B1D2E"/>
+      <path id="tile-r2-c2-ring-2" d="M240,336A204,204 0 0 1 444,540L390,540A150,150 0 0 0 240,390Z" fill="#9CC3D9"/>
+      <path id="tile-r2-c2-ring-3" d="M240,432A108,108 0 0 1 348,540L240,540Z" fill="#191A22"/>
+    </g>
+    <g id="tile-r2-c4">
+      <path id="tile-r2-c4-turn" d="M690,240A150,150 0 0 1 540,390L540,273A33,33 0 0 0 573,240Z" fill="#9CC3D9"/>
+    </g>
+    <g id="tile-r2-c5">
+      <path id="tile-r2-c5-turn" d="M690,240A150,150 0 0 1 840,390L723,390A33,33 0 0 0 690,357Z" fill="#F07A35"/>
+    </g>
+    <g id="tile-r2-c6">
+      <path id="tile-r2-c6-turn" d="M990,390A150,150 0 0 1 840,240L990,240Z" fill="#F07A35"/>
+    </g>
+    <g id="tile-r3-c1">
+      <path id="tile-r3-c1-turn" d="M240,390A150,150 0 0 1 90,540L90,453A63,63 0 0 0 153,390Z" fill="#6B1D2E"/>
+    </g>
+    <g id="tile-r3-c4">
+      <path id="tile-r3-c4-turn" d="M540,540A150,150 0 0 1 690,390L690,477A63,63 0 0 0 627,540Z" fill="#F07A35"/>
+    </g>
+    <g id="tile-r3-c5">
+      <path id="tile-r3-c5-turn" d="M690,540A150,150 0 0 1 840,390L840,540Z" fill="#F07A35"/>
+    </g>
+    <g id="tile-r3-c6">
+      <path id="tile-r3-c6-turn" d="M990,540A150,150 0 0 1 840,390L927,390A63,63 0 0 0 990,453Z" fill="#191A22"/>
+    </g>
+    <g id="tile-r4-c1">
+      <path id="tile-r4-c1-turn" d="M240,690A150,150 0 0 1 90,540L153,540A87,87 0 0 0 240,627Z" fill="#191A22"/>
+      <path id="tile-r4-c1-stone" d="M240,591A51,51 0 0 1 189,540L240,540Z" fill="#F07A35"/>
+    </g>
+    <g id="tile-r4-c2">
+      <path id="tile-r4-c2-turn" d="M390,690A150,150 0 0 1 240,540L303,540A87,87 0 0 0 390,627Z" fill="#F07A35"/>
+      <path id="tile-r4-c2-stone" d="M390,591A51,51 0 0 1 339,540L390,540Z" fill="#191A22"/>
+    </g>
+    <g id="tile-r4-c3">
+      <path id="tile-r4-c3-turn" d="M390,690A150,150 0 0 1 540,540L540,603A87,87 0 0 0 453,690Z" fill="#6B1D2E"/>
+      <path id="tile-r4-c3-stone" d="M489,690A51,51 0 0 1 540,639L540,690Z" fill="#191A22"/>
+    </g>
+    <g id="tile-r4-c4">
+      <path id="tile-r4-c4-turn" d="M540,690A150,150 0 0 1 690,540L690,690Z" fill="#F07A35"/>
+    </g>
+    <g id="tile-r4-c5">
+      <path id="tile-r4-c5-ring-1" d="M690,540A300,300 0 0 1 990,840L930,840A240,240 0 0 0 690,600Z" fill="#6B1D2E"/>
+      <path id="tile-r4-c5-ring-2" d="M690,636A204,204 0 0 1 894,840L840,840A150,150 0 0 0 690,690Z" fill="#9CC3D9"/>
+      <path id="tile-r4-c5-ring-3" d="M690,732A108,108 0 0 1 798,840L690,840Z" fill="#191A22"/>
+    </g>
+    <g id="tile-r5-c1">
+      <path id="tile-r5-c1-turn" d="M240,690A150,150 0 0 1 90,840L90,798A108,108 0 0 0 198,690Z" fill="#6B1D2E"/>
+      <path id="tile-r5-c1-stone" d="M135,690A45,45 0 0 1 90,735L90,690Z" fill="#191A22"/>
+    </g>
+    <g id="tile-r5-c2">
+      <path id="tile-r5-c2-turn" d="M390,840A150,150 0 0 1 240,690L282,690A108,108 0 0 0 390,798Z" fill="#191A22"/>
+      <path id="tile-r5-c2-stone" d="M390,735A45,45 0 0 1 345,690L390,690Z" fill="#F07A35"/>
+    </g>
+    <g id="tile-r5-c3">
+      <path id="tile-r5-c3-turn" d="M390,690A150,150 0 0 1 540,840L390,840Z" fill="#F07A35"/>
+    </g>
+    <g id="tile-r5-c4">
+      <path id="tile-r5-c4-turn" d="M690,690A150,150 0 0 1 540,840L540,798A108,108 0 0 0 648,690Z" fill="#F07A35"/>
+      <path id="tile-r5-c4-stone" d="M585,690A45,45 0 0 1 540,735L540,690Z" fill="#191A22"/>
+    </g>
+    <g id="tile-r6-c1">
+      <path id="tile-r6-c1-turn" d="M240,990A150,150 0 0 1 90,840L117,840A123,123 0 0 0 240,963Z" fill="#191A22"/>
+      <path id="tile-r6-c1-stone" d="M240,879A39,39 0 0 1 201,840L240,840Z" fill="#F07A35"/>
+    </g>
+    <g id="tile-r6-c2">
+      <path id="tile-r6-c2-turn" d="M240,840A150,150 0 0 1 390,990L240,990Z" fill="#F07A35"/>
+    </g>
+    <g id="tile-r6-c3">
+      <path id="tile-r6-c3-turn" d="M390,990A150,150 0 0 1 540,840L540,867A123,123 0 0 0 417,990Z" fill="#9CC3D9"/>
+      <path id="tile-r6-c3-stone" d="M501,990A39,39 0 0 1 540,951L540,990Z" fill="#191A22"/>
+    </g>
+    <g id="tile-r6-c4">
+      <path id="tile-r6-c4-turn" d="M690,840A150,150 0 0 1 540,990L540,963A123,123 0 0 0 663,840Z" fill="#9CC3D9"/>
+      <path id="tile-r6-c4-stone" d="M579,840A39,39 0 0 1 540,879L540,840Z" fill="#191A22"/>
+    </g>
+    <g id="tile-r6-c5">
+      <path id="tile-r6-c5-turn" d="M690,840A150,150 0 0 1 840,990L813,990A123,123 0 0 0 690,867Z" fill="#6B1D2E"/>
+      <path id="tile-r6-c5-stone" d="M690,951A39,39 0 0 1 729,990L690,990Z" fill="#191A22"/>
+    </g>
+    <g id="tile-r6-c6">
+      <path id="tile-r6-c6-turn" d="M990,990A150,150 0 0 1 840,840L867,840A123,123 0 0 0 990,963Z" fill="#6B1D2E"/>
+      <path id="tile-r6-c6-stone" d="M990,879A39,39 0 0 1 951,840L990,840Z" fill="#191A22"/>
+    </g>
+    <g id="tile-r7-c1">
+      <path id="tile-r7-c1-turn" d="M240,990A150,150 0 0 1 90,1140L90,990Z" fill="#F07A35"/>
+    </g>
+    <g id="tile-r7-c2">
+      <path id="tile-r7-c2-turn" d="M240,990A150,150 0 0 1 390,1140L375,1140A135,135 0 0 0 240,1005Z" fill="#9CC3D9"/>
+      <path id="tile-r7-c2-stone" d="M240,1107A33,33 0 0 1 273,1140L240,1140Z" fill="#191A22"/>
+    </g>
+    <g id="tile-r7-c3">
+      <path id="tile-r7-c3-turn" d="M390,990A150,150 0 0 1 540,1140L525,1140A135,135 0 0 0 390,1005Z" fill="#191A22"/>
+      <path id="tile-r7-c3-stone" d="M390,1107A33,33 0 0 1 423,1140L390,1140Z" fill="#F07A35"/>
+    </g>
+    <g id="tile-r7-c4">
+      <path id="tile-r7-c4-turn" d="M540,1140A150,150 0 0 1 690,990L690,1005A135,135 0 0 0 555,1140Z" fill="#F07A35"/>
+      <path id="tile-r7-c4-stone" d="M657,1140A33,33 0 0 1 690,1107L690,1140Z" fill="#191A22"/>
+    </g>
+    <g id="tile-r7-c5">
+      <path id="tile-r7-c5-turn" d="M690,1140A150,150 0 0 1 840,990L840,1005A135,135 0 0 0 705,1140Z" fill="#6B1D2E"/>
+      <path id="tile-r7-c5-stone" d="M807,1140A33,33 0 0 1 840,1107L840,1140Z" fill="#191A22"/>
+    </g>
+    <g id="tile-r7-c6">
+      <path id="tile-r7-c6-turn" d="M990,1140A150,150 0 0 1 840,990L855,990A135,135 0 0 0 990,1125Z" fill="#9CC3D9"/>
+      <path id="tile-r7-c6-stone" d="M990,1023A33,33 0 0 1 957,990L990,990Z" fill="#191A22"/>
+    </g>
+  </g>
+  <g id="typography">
+    <text id="title" x="90" y="1262" font-family="Instrument Serif" font-size="64" font-weight="400" letter-spacing="-0.6" fill="#191A22">Slack Water</text>
+  </g>
+</svg>

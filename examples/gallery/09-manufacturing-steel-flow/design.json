@@ -1,0 +1,16 @@
+{
+  "title": "Where a tonne of steel goes",
+  "fictional_brand": "Ferrow Castings",
+  "industry": "Manufacturing",
+  "mode": "corporate-professional",
+  "idea": "One pour, drawn to scale at 0.4 px per kilogram.",
+  "use": "Infographic, sample data",
+  "size": [
+    1080.0,
+    1350.0
+  ],
+  "review_margin": 52,
+  "files": [
+    "art.svg"
+  ]
+}

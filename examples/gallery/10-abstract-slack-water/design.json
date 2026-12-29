@@ -1,0 +1,16 @@
+{
+  "title": "Slack Water",
+  "fictional_brand": "None",
+  "industry": "Art print",
+  "mode": "geometric-abstract",
+  "idea": "Quarter turns that thin out like a tide, except along one diagonal.",
+  "use": "Art poster",
+  "size": [
+    1080.0,
+    1350.0
+  ],
+  "review_margin": 60,
+  "files": [
+    "art.svg"
+  ]
+}

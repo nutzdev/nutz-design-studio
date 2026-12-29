@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="100" height="100">
+  <g id="group1"><path id="dup" d="M0,0L10"/><path id="dup" d="L5,5"/></g>
+  <image id="photo" xlink:href="data:image/png;base64,AAAA" width="10" height="10"/>
+  <text x="5" y="50" font-family="Young Serif" font-size="20" letter-spacing="2">கேள்வி</text>
+  <rect id="r" fill="url(#missing)" width="10" height="10"/>
+</svg>
