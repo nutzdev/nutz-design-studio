@@ -2,7 +2,7 @@
 
 Date: 29 December 2026. Environment: Linux, Python 3.13.18, Chrome for Testing 159, Playwright 1.63, librsvg 2.58.0.
 
-> Update for 1.1.0, same day: the gallery was redrawn in bright palettes with vector grain. The suite now has 40 tests, all passing. It adds grain, halftone, brightness and grain-under-type checks. In 1.1.0 the lowest contrast in the gallery is 3.1:1 or better on large type and 4.5:1 or better on small type. SVGs now hold thousands of small specks each, at 0.1 to 1.5 MB per file. Rows below that give older contrast figures describe 1.0.0.
+> Update for 1.1.0, same day: the gallery was redrawn in bright palettes with vector grain. The suite now has 41 tests, all passing. It adds grain, halftone, brightness and grain-under-type checks. In 1.1.0 the lowest contrast in the gallery is 3.1:1 or better on large type and 4.5:1 or better on small type. SVGs now hold thousands of small specks each, at 0.1 to 1.5 MB per file. Rows below that give older contrast figures describe 1.0.0.
 
 ## Run and passed
 

@@ -25,6 +25,11 @@ class Spec(unittest.TestCase):
         self.assertLessEqual(set(self.fm), {"name", "description", "license", "compatibility", "metadata", "allowed-tools"})
         self.assertTrue(all(isinstance(v, str) for v in self.fm["metadata"].values()))
 
+    def test_plugin_manifest_matches_the_skill(self):
+        m = json.loads((ROOT / ".claude-plugin" / "plugin.json").read_text(encoding="utf-8"))
+        self.assertEqual((m["name"], m["version"]), (self.fm["name"], self.fm["metadata"]["version"]))
+        self.assertTrue((ROOT / m["icon"]).exists())
+
     def test_length(self):
         self.assertLess(len(self.body.splitlines()), 500)
         self.assertLess(len(self.body.split()) * 1.5, 5000)

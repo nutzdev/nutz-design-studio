@@ -158,7 +158,7 @@ scripts/
   brand_config.py     brand file and contrast table
 assets/               fonts with licences, example brand file
 examples/             gallery, build scripts, prompts
-tests/                40 tests, activation prompts, testing report
+tests/                41 tests, activation prompts, testing report
 ```
 
 ## Known limits

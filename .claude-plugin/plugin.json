@@ -1,0 +1,16 @@
+{
+  "name": "nutz-design-studio",
+  "displayName": "Nutz Design Studio",
+  "version": "1.1.0",
+  "description": "Turns a brief into original posters, carousels, editorial illustrations and infographics as editable SVG, with PNG, WebP and PDF export. Bright palettes, vector grain, Tamil support and built-in layout checks. Works with any brand.",
+  "author": {
+    "name": "Nutz Technovation Private Limited",
+    "url": "https://nutz.in"
+  },
+  "homepage": "https://github.com/nutzdev/nutz-design-studio",
+  "repository": "https://github.com/nutzdev/nutz-design-studio",
+  "license": "Apache-2.0",
+  "icon": "./.claude-plugin/icon.png",
+  "keywords": ["design", "poster", "carousel", "svg", "illustration", "vector", "typography", "tamil", "infographic"],
+  "skills": ["./"]
+}

@@ -5,6 +5,7 @@ Format: [Keep a Changelog](https://keepachangelog.com). Versions follow semantic
 ## [1.1.0] - 2026-12-29
 
 ### Added
+- Plugin manifest and Nutz icon in `.claude-plugin/`, so the repository also installs as a Claude plugin.
 - `grain()` and `Doc.shaded()`: speckled shading that follows a form, as real vector paths.
 - `references/grain-and-vibrance.md`: bright palettes, grain and warmer figures.
 
