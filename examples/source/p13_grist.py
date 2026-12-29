@@ -2,7 +2,7 @@
 Idea: the word is the weight. MONDAY bends the bar and somebody has to lift it."""
 from common import *
 
-PAPER, INK = "#C6ECD2", "#B0122C"
+PAPER, INK = "#B8F5D8", "#DE0F4C"
 d = Doc(1080, 1350, "Monday, lifted", "A squatting weightlifter holds up a bending barbell. The load is the word MONDAY in giant letters.")
 d.background(PAPER)
 F, S = "Big Shoulders", font_kit.fit("MONDAY", 810, "Big Shoulders", 900, tracking_em=.012)

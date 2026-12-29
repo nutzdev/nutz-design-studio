@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Measure the rendered design: clipped type, colliding type, contrast, margins, carousel consistency.
+"""Measure the rendered design: clipped type, colliding type, contrast, margins, brightness, carousel consistency.
 
     python scripts/review_layout.py art.svg --margin 60
     python scripts/review_layout.py slide-*.svg --margin 72 --carousel
@@ -55,17 +55,42 @@ def rgb(s):
     return tuple(float(x) for x in v[:3]) if s.startswith("rgb") and len(v) >= 3 else None
 
 
-def review(b, path, margin=0, allow=()):
+def brightness(px):
+    """How bright the design reads at thumbnail size: mean lightness (0 to 100), share of very dark and of dull pixels."""
+    import numpy as np
+    from PIL import Image
+    im = Image.fromarray(px.astype("uint8"))
+    im.thumbnail((160, 160))
+    a = np.asarray(im).astype(float) / 255
+    lin = np.where(a <= .04045, a / 12.92, ((a + .055) / 1.055) ** 2.4)
+    y = lin @ np.array([.2126, .7152, .0722])
+    L = np.where(y > .008856, 116 * np.cbrt(y) - 16, 903.3 * y)
+    chroma = a.max(-1) - a.min(-1)
+    # a saturated blue or violet is low in luminance yet reads as colour, so dark means low in both
+    return {"light": round(float(L.mean()), 1), "dark_share": round(float(((L < 32) & (a.max(-1) < .6)).mean()), 3),
+            "grey_share": round(float((chroma < .22).mean()), 3)}
+
+
+def review(b, path, margin=0, allow=(), allow_dark=False):
     import numpy as np
     from PIL import Image
     svg = Path(path).read_text(encoding="utf-8")
     _, _, w, h = viewbox(svg)
     page = open_page(b, page_html(svg, w, h), w, h)
     texts = [t for t in page.evaluate(JS) if not t["id"].startswith("decor")]
+    shot = lambda: np.asarray(Image.open(io.BytesIO(page.screenshot())).convert("RGB")).astype(float)
+    full = shot()
     page.add_style_tag(content="svg text{visibility:hidden!important}")
-    bg = np.asarray(Image.open(io.BytesIO(page.screenshot())).convert("RGB")).astype(float)
+    speckled = shot()
+    page.add_style_tag(content="svg [id^=grain]{visibility:hidden!important}")
+    bg = shot()                                    # contrast is judged on the flat colours under the specks
     page.close()
     err, warn = [], []
+    mood = brightness(full)
+    if mood["dark_share"] > .3 and not allow_dark:
+        warn.append(f"reads dark: {mood['dark_share']:.0%} of the picture is very dark. Lift the ground or a large shape, or pass --allow-dark if the brief wants it")
+    elif mood["grey_share"] > .6 and mood["light"] < 70 and not allow_dark:
+        warn.append("reads muted: most of the picture is mid-tone and low in colour")
     for t in texts:
         x0, y0, x1, y1 = t["box"]
         name = f"{t['id']} \"{t['text']}\""
@@ -91,6 +116,10 @@ def review(b, path, margin=0, allow=()):
             need = 3 if large else 4.5
             if worst < need:
                 err.append(f"contrast {worst:.1f}:1, needs {need}:1: {name}")
+            y_, x_ = slice(max(0, int(y0)), int(y1) + 1), slice(max(0, int(x0)), int(x1) + 1)
+            specks = (abs(speckled[y_, x_] - bg[y_, x_]).max(-1) > 24).mean()
+            if small < 44 and specks > .12 and not t["lettering"]:
+                warn.append(f"grain covers {specks:.0%} of the area under small type: {name}")
             if keep.sum() > 1 and not t["lettering"]:
                 main = cols[keep][n[keep].argmax()]
                 far = [k for k in cols[keep] if abs(k - main).max() > 40]
@@ -106,7 +135,7 @@ def review(b, path, margin=0, allow=()):
                 # Same column, neighbouring baselines: ink boxes may touch without the letters touching
                 (warn if oy < min(a["size"], c["size"]) * .3 else err).append(
                     f"type boxes overlap by {oy:.0f}px: {a['id']} and {c['id']}")
-    return {"file": str(path), "size": [w, h], "errors": err, "warnings": warn, "texts": texts, "_bg": bg}
+    return {"file": str(path), "size": [w, h], "errors": err, "warnings": warn, "texts": texts, "brightness": mood, "_bg": bg}
 
 
 def carousel(reps):
@@ -139,11 +168,12 @@ def main():
     ap.add_argument("--margin", type=float, default=0)
     ap.add_argument("--carousel", action="store_true")
     ap.add_argument("--allow-overlap", nargs="*", default=[], help="text ids that collide or bleed on purpose")
+    ap.add_argument("--allow-dark", action="store_true", help="the brief or brand asks for a dark design")
     ap.add_argument("--json", action="store_true")
     a = ap.parse_args()
     try:
         with browser() as b:
-            reps = [review(b, f, a.margin, a.allow_overlap) for f in a.svg]
+            reps = [review(b, f, a.margin, a.allow_overlap, a.allow_dark) for f in a.svg]
     except (ImportError, RuntimeError) as e:
         sys.exit(f"Layout review needs Chromium ({e}).\n  pip install playwright && playwright install chromium\n"
                  "Until then, check the PNG by eye for clipped type, overlaps and contrast, and say the review was manual.")
@@ -157,7 +187,7 @@ def main():
         for r in reps:
             low = min((t["contrast"] for t in r["texts"] if "contrast" in t), default=None)
             print(f"{'FAIL' if r['errors'] else 'warn' if r['warnings'] else 'ok  '}  {r['file']}  text={len(r['texts'])}"
-                  + (f"  lowest_contrast={low}" if low else ""))
+                  + (f"  lowest_contrast={low}" if low else "") + f"  lightness={r['brightness']['light']:.0f}  dark={r['brightness']['dark_share']:.0%}")
             for x in r["errors"]:
                 print("      error:", x)
             for x in r["warnings"]:

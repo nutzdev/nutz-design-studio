@@ -14,7 +14,7 @@ Contents: order of work · what scripts prove · looking · scoring · reporting
 | Script | Finds | Cannot tell you |
 |---|---|---|
 | `validate_svg.py` | Broken XML and paths, missing viewBox, rasters, external links, duplicate or meaningless ids, missing glyphs, tracked Tamil, wrong size | Whether it looks right |
-| `review_layout.py` | Clipped type, margin breaches, type on type, contrast on real pixels, drifting carousel margins, repeated slide layouts | Type hitting artwork of a similar colour, bad drawing, weak idea |
+| `review_layout.py` | Clipped type, margin breaches, type on type, contrast on real pixels, dark or muted designs, grain under small type, drifting carousel margins, repeated slide layouts | Type hitting artwork of a similar colour, bad drawing, weak idea |
 | `contact_sheet.py` | Nothing by itself. It puts the set side by side for you | |
 
 An error can be deliberate, such as a headline that bleeds. Use `--allow-overlap id` and be sure that it looks deliberate.

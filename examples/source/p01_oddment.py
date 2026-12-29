@@ -2,7 +2,7 @@
 Idea: an unpaid cart drifts away like a kite; the shopkeeper's arm is long enough to bring it back."""
 from common import *
 
-INK, PINK, ORANGE, MUSTARD, TEAL, SKIN, CREAM = "#2B1533", "#F5CDBF", "#E8532B", "#F0AE2E", "#1E6B66", "#8A4B32", "#FFF3E4"
+INK, PINK, ORANGE, MUSTARD, TEAL, SKIN, CREAM = "#4A1FB8", "#FFB6D2", "#FF5A1F", "#FFC91F", "#00B39A", "#A85A36", "#FFF6E0"
 d = Doc(1080, 1350, "Carts wander. Reach out.", "A shopkeeper leans from a shop window and stretches one very long striped arm across the poster to hold the string of a shopping cart that is floating away.")
 d.background(PINK)
 
@@ -16,7 +16,7 @@ with d.group("character-shopkeeper"):
     skin, f = head(206, 1036, 142, 4)
     d.path(skin, SKIN, id="head")
     d.path(hair(f, "bun"), INK, id="hair")
-    d.line(spline(mapped(f, [(20, -58), (27, -54), (34, -57)])), INK, 4, id="closed-eye")
+    happy_face(d, f, INK, size=142)
     arm = [(282, 1092), (470, 1142), (712, 1090), (872, 910), (846, 700), (742, 560)]
     aw = [118, 128, 112, 96, 78, 60]
     d.path(hand(742, 562, -118, 104, "grip", flip=True), SKIN, id="reaching-hand")

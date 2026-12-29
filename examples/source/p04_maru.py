@@ -2,7 +2,7 @@
 Idea: a calm gardener does not notice the hose swelling behind them. Pressure builds quietly."""
 from common import *
 
-GOLD, TEAL, RED, CREAM, INK, SKIN, BLUSH = "#F2B63C", "#1C5D63", "#D93E2B", "#FFF4DF", "#23201F", "#B9724B", "#F4C9AE"
+GOLD, TEAL, RED, CREAM, INK, SKIN, BLUSH = "#FFD02E", "#087F86", "#FF3F3A", "#FFF8E4", "#2B1E9A", "#C27245", "#FF9EC0"
 d = Doc(1240, 1754, "Feeling fine isn't a reading", "A person calmly waters a plant while the garden hose behind them swells into a huge red bulge, a picture of high blood pressure without symptoms.", bleed=24)
 d.background(GOLD)
 hose = [(1300, 520), (1080, 640), (800, 750), (430, 830), (180, 990), (190, 1270), (420, 1370), (700, 1330), (900, 1252)]
@@ -26,8 +26,7 @@ with d.group("character-gardener"):
     d.path("M676,1290C740,1308 820,1308 880,1288L889,1340C820,1358 734,1358 664,1340Z", TEAL, id="coat-band")
     skin, f = head(778, 1116, 132, 8)
     d.path(skin, SKIN, id="head"); d.path(hair(f, "bob"), INK, id="hair")
-    d.line(spline(mapped(f, [(18, -58), (26, -54), (34, -57)])), INK, 4, id="closed-eye")
-    d.line(spline(mapped(f, [(28, -27), (34, -26), (40, -30)])), INK, 3.5, id="smile")
+    happy_face(d, f, INK, size=132)
     arm = [(784, 1150), (800, 1240), (850, 1284), (906, 1254)]
     d.path(hand(900, 1256, -20, 66, "grip"), SKIN, id="hand")
     d.path(limb(arm, [66, 60, 50, 38], end="flat"), BLUSH, id="sleeve")

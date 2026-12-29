@@ -2,7 +2,7 @@
 Rule: every tile is a quarter turn. The ring thins row by row, as a tide drains, and one diagonal refuses."""
 from common import *
 
-BG, OX, TANG, SKY, INK = "#EDE3D3", "#6B1D2E", "#F07A35", "#9CC3D9", "#191A22"
+BG, OX, TANG, SKY, INK = "#FFF4DF", "#FF3D7F", "#FF8A1A", "#35B8FF", "#3B22C4"
 d = Doc(1080, 1350, "Slack Water", "Quarter circles on a grid. Rings are solid at the top and thin to lines at the bottom, except for one stubborn diagonal.")
 d.background(BG)
 S, X, Y = 150, 90, 90

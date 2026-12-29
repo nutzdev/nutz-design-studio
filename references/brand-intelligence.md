@@ -21,7 +21,7 @@ Read colours from a supplied logo or guideline file. Do not recall a real compan
 
 ## Filling gaps
 
-Infer from the brief and carry on. Say what you assumed in a line when you deliver: "No palette was supplied, so I used a dark green and clay pair. Swap `FOREST` and `CLAY` at the top of the build file."
+The size is always asked, not inferred (see SKILL.md). For the rest, infer from the brief and carry on. Say what you assumed in a line when you deliver: "No palette was supplied, so I used a dark green and clay pair. Swap `FOREST` and `CLAY` at the top of the build file."
 
 Stop and ask only for things you must not invent: logo files, legal text, prices, claims, names of real people.
 

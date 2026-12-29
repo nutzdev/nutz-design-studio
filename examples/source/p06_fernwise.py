@@ -2,7 +2,7 @@
 Idea: 'runway' taken literally. The founder unrolls it past the edge of the cliff."""
 from common import *
 
-PAPER, FOREST, LIME, INK, SKIN, CLAY = "#E9EBE0", "#1D4B3A", "#CDE35A", "#17211C", "#C58560", "#E5734A"
+PAPER, FOREST, LIME, INK, SKIN, CLAY = "#FFF1CF", "#007F5F", "#D4F03C", "#3A1FB0", "#D28A5C", "#FF5E3A"
 d = Doc(1200, 627, "Eighteen months of runway", "A founder pushes a huge roll of airport runway forward, unrolling it past the edge of a cliff.")
 d.background(PAPER)
 with d.group("cliff"):
@@ -28,8 +28,8 @@ with d.group("character-founder"):
     d.path(limb([(560, 318), (624, 366), (590, 416), (566, 446)], [56, 50, 38, 24]), FOREST, id="front-leg")
     up, so = shoe(564, 446, 4, 44); d.path(up, LIME, id="front-shoe"); d.path(so, PAPER, id="front-shoe-sole")
     d.path(spline([(524, 316), (556, 262), (612, 214), (662, 212), (684, 246), (650, 296), (598, 342), (548, 350)], True, .32), CLAY, id="torso")
-    s_, f = head(664, 232, 78, 32); d.path(s_, SKIN, id="head"); d.path(hair(f, "quiff"), INK, id="hair")
-    d.path(limb([(648, 240), (664, 312), (728, 290), (752, 258)], [38, 34, 28, 20]), "#CC5C36", id="near-arm"); d.path(hand(750, 260, -30, 38, "flat"), SKIN, id="near-hand")
+    s_, f = head(664, 232, 78, 32); d.path(s_, SKIN, id="head"); d.path(hair(f, "quiff"), INK, id="hair"); happy_face(d, f, INK, size=78)
+    d.path(limb([(648, 240), (664, 312), (728, 290), (752, 258)], [38, 34, 28, 20]), "#E0431F", id="near-arm"); d.path(hand(750, 260, -30, 38, "flat"), SKIN, id="near-hand")
 with d.group("typography"):
     d.lines(56, 104, ["18 months of", "runway, and", "still unrolling."], 64, 1.02, INK, "Bricolage Grotesque", 700, id="headline", tracking=-.02)
     d.text(56, 552, "Our seed round has closed.", 27, PAPER, "Bricolage Grotesque", 500, id="support")

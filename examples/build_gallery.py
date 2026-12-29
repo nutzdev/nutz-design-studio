@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Rebuild every gallery piece: live SVG, outlined SVG, PNG preview, design.json, contact sheets.
+"""Rebuild every gallery piece: live SVG, PNG preview, design.json, contact sheets.
 
     python examples/build_gallery.py
 """
@@ -48,8 +48,6 @@ def main():
         masters = sorted(p for p in d.glob("*.svg") if not p.name.endswith(".outlined.svg"))
         for m in masters:
             run(S / "render.py", m, "-o", m.with_suffix(".png"))
-            if "<text" in m.read_text(encoding="utf-8"):
-                run(S / "outline_text.py", m, "-o", m.with_name(m.stem + ".outlined.svg"))
         if len(masters) > 1:
             run(S / "contact_sheet.py", *masters, "-o", d / "sheet.png", "--height", 640)
         w, h = [float(v) for v in masters[0].read_text(encoding="utf-8").split('viewBox="')[1].split('"')[0].split()[2:]]

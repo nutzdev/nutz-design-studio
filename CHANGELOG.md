@@ -2,6 +2,20 @@
 
 Format: [Keep a Changelog](https://keepachangelog.com). Versions follow semantic versioning.
 
+## [1.1.0] - 2026-12-29
+
+### Added
+- `grain()` and `Doc.shaded()`: speckled shading that follows a form, as real vector paths.
+- `references/grain-and-vibrance.md`: bright palettes, grain and warmer figures.
+
+- `halftone()`, `ink()`, `family()` and `happy_face()`.
+- `review_layout.py` warns when a design reads dark or muted, or when grain sits under small type.
+
+### Changed
+- The agent asks for the size before every new design, unless the request already gives it.
+- All gallery pieces redrawn in bright palettes with form grain. Outlined copies are no longer stored; make them with `outline_text.py`.
+- Bright palettes with a saturated deep colour are now the default, instead of near-black.
+
 ## [1.0.0] - 2026-12-29
 
 First public version.

@@ -2,7 +2,7 @@
 Idea: follow one pour. Every ribbon width is drawn to scale: 0.4 px per kilogram."""
 from common import *
 
-PAPER, INK, HOT, WARM, STEEL, GREY = "#ECEDEA", "#1A1D21", "#F2651D", "#B8431E", "#34566F", "#5A6066"
+PAPER, INK, HOT, WARM, STEEL, GREY = "#FFF6E3", "#2A1E9E", "#FF7A1A", "#FF4C78", "#1F55EA", "#6A58C0"
 K = .4                                            # px per kg
 IN, OUT, REMELT, LOST = 1000, 860, 110, 30
 assert IN == OUT + REMELT + LOST

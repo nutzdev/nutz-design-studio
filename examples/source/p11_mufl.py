@@ -2,8 +2,9 @@
 Idea: break NOISE after NO, then push a foam ear plug into the O."""
 from common import *
 
-ACID, INK, PINK, DEEP = "#D9F04A", "#111111", "#FF5E8E", "#C7285E"
+ACID, INK, PINK, DEEP = "#E2FF3B", "#2A1AD0", "#FF5E9E", "#E01F6E"
 d = Doc(1080, 1350, "Noise, plugged", "The word NOISE in enormous black letters, broken as NO and ISE, with a pink foam ear plug pushed into the letter O.")
+d.screen = ("plug",)
 d.background(ACID)
 B = "Bricolage Grotesque"
 X, W = 72, 936

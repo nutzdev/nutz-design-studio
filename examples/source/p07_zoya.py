@@ -2,7 +2,7 @@
 Idea: one face cut into six strict columns and slipped out of register: the same person, positioned."""
 from common import *
 
-PAPER, INK, RED, BLUE = "#F1EFE9", "#141414", "#E2231A", "#2B4BD8"
+PAPER, INK, RED, BLUE = "#FFF1DC", "#2B2BD6", "#FF3D6E", "#FFC21A"
 d = Doc(1080, 1080, "Zoya Rehn, brand strategist", "A profile portrait sliced into six vertical strips, each shifted up or down. One strip is blue, the rest red.")
 d.background(PAPER)
 G, COL = 60, 160                                  # six equal columns between 60 px margins

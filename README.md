@@ -10,10 +10,11 @@ Works for any brand or industry. No paid API, no image-generation service, no ac
 
 Ask an AI for a poster and you usually get a gradient, a stock-looking figure, three icons and a headline that runs off the edge. The picture shows the topic instead of saying something about it, and the file cannot be edited.
 
-This skill changes three things:
+This skill changes four things:
 
 - **Idea first.** The agent has to find a visual metaphor that still works with the headline covered, and drop the obvious one.
 - **Real drawing.** A small geometry kit builds figures, objects and patterns from clean curves in named layers.
+- **Bright, printed character.** Light grounds, three to five clean colours, and grain or halftone drawn as real vectors.
 - **Checked output.** Scripts measure clipped type, collisions, contrast, margins and file health on the rendered design. The agent also has to look at it.
 
 ## What it makes
@@ -57,7 +58,7 @@ A five-slide school carousel in Tamil and English. One question mark, five jobs:
 | 14 | Tamil library campaign | Editorial, letters as stairs | [folder](examples/gallery/14-tamil-letters-library) |
 | 15 | Repair fair | Hand-crafted, crowd scene | [folder](examples/gallery/15-crowd-repair-fair) |
 
-Each folder has the live-text SVG, a PNG, a `design.json` and, where there is type, an outlined SVG. The scripts that drew them are in [examples/source](examples/source).
+Each folder has the live-text SVG, a PNG and a `design.json`. Run `outline_text.py` for a copy that needs no fonts. The scripts that drew them are in [examples/source](examples/source).
 
 ## Install
 
@@ -86,7 +87,7 @@ If you cannot install Chromium, install `rsvg-convert` instead (`apt install lib
 
 ## Use
 
-Ask in plain words:
+Ask in plain words. If you do not name a size, the agent asks for it before it starts:
 
 > Design a 1080 × 1350 poster for our same-day alterations service. Headline: "Ready by six."
 
@@ -145,19 +146,19 @@ Use your own licensed fonts with `NDS_FONT_DIR=/path/to/fonts`.
 
 ```
 SKILL.md              workflow, precedence, mode table (loaded when a design task starts)
-references/           thirteen subject guides and design-modes/ (loaded only when needed)
+references/           fourteen subject guides and design-modes/ (loaded only when needed)
 scripts/
-  vector_kit.py       curves, limbs, hands, heads, stripes, layered SVG
+  vector_kit.py       curves, limbs, hands, heads, stripes, grain, halftone, layered SVG
   font_kit.py         font registry, coverage, measuring, fitting
   render.py           PNG, WebP, PDF
   validate_svg.py     file health
-  review_layout.py    clipping, collisions, contrast, margins, carousel consistency
+  review_layout.py    clipping, collisions, contrast, margins, brightness, carousel consistency
   outline_text.py     live type to paths, with correct shaping
   contact_sheet.py    see a set together
   brand_config.py     brand file and contrast table
 assets/               fonts with licences, example brand file
 examples/             gallery, build scripts, prompts
-tests/                34 tests, activation prompts, testing report
+tests/                40 tests, activation prompts, testing report
 ```
 
 ## Known limits
@@ -178,7 +179,7 @@ What was tested, and what was not: [tests/TESTING-REPORT.md](tests/TESTING-REPOR
 - **Anthropic**, for the original Canvas Design skill (Apache-2.0)
 - **ComposioHQ**, for the Awesome Claude Skills collection, used as a distribution reference
 - **Nishanth Sivasamy**, whose [LinkedIn carousel](https://lnkd.in/p/gEgbBT6W) is acknowledged as a visual research reference. None of his artwork is reproduced
-- The designers of 20 posters studied for general principles, listed with links in CREDITS.md. None of their work is reproduced
+- The designers of 40 works studied for general principles, listed with links in CREDITS.md. None of their work is reproduced
 - The font projects listed in [CREDITS.md](CREDITS.md)
 
 None of them endorses this project. Full provenance, commit hashes and licences: [CREDITS.md](CREDITS.md).

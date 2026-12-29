@@ -2,9 +2,9 @@
 Idea: the monsoon cloud rains noodles straight into the bowl. Saaral is Tamil for drizzle."""
 from common import *
 
-PLUM, CREAM, NOODLE, JADE, CHILLI, INK, SKIN = "#5B1A33", "#FBEBD3", "#F6C452", "#2F8F7B", "#F0522F", "#260A17", "#B06B48"
+PLUM, CREAM, NOODLE, JADE, CHILLI, INK, SKIN = "#B0124F", "#FFF8E4", "#FFD43B", "#00A88F", "#FF4A1F", "#8A1248", "#B9683F"
 d = Doc(1080, 1350, "Let it pour. Monsoon broths at Saaral.", "A large cream cloud rains wavy noodles into a bowl of broth while a hand with chopsticks catches a few strands.")
-d.background(PLUM)
+d.background("#FF5C9A")
 with d.group("noodle-rain"):
     for i in range(9):
         x = 262 + i * 66
@@ -32,6 +32,6 @@ with d.group("hand-with-chopsticks"):
     d.path(limb([(872, 716), (846, 716), (828, 746)], [23, 21, 17]), SKIN, id="index-finger")
 with d.group("typography"):
     d.lines(540, 300, ["Let it", "pour."], 142, .92, PLUM, "Young Serif", id="headline", anchor="middle", tracking=-.02)
-    d.text(64, 1306, "Saaral Noodle House", 34, CREAM, "Young Serif", id="brand")
-    d.text(1016, 1306, "Monsoon broths, June to September", 30, CREAM, "Bricolage Grotesque", 500, id="support", anchor="end")
+    d.text(64, 1306, "Saaral Noodle House", 34, "#5A0730", "Young Serif", id="brand")
+    d.text(1016, 1306, "Monsoon broths, June to September", 30, "#5A0730", "Bricolage Grotesque", 500, id="support", anchor="end")
 save(d, "08-restaurant-monsoon")

@@ -3,7 +3,7 @@ Idea: one question mark keeps changing jobs: seat, ear, fishing hook, flight pat
 A ground band leaves each slide at the height where the next one picks it up."""
 from common import *
 
-INDIGO, SUN, CORAL, LILAC, CREAM, TEAL, SKIN, INK = "#28307F", "#FFC53A", "#DF4C33", "#C9BDF0", "#FFF6E6", "#0F6E6A", "#8D5237", "#1B1838"
+INDIGO, SUN, CORAL, LILAC, CREAM, TEAL, SKIN, INK = "#4B32E0", "#FFCB2B", "#F0442F", "#CDB8FF", "#FFF6E0", "#008C7C", "#A05C3A", "#2A1596"
 M, SEAM = 72, [1120, 1160, 1090, 1150, 1110, 1140]
 
 
@@ -37,7 +37,7 @@ def girl_head(d, f_args, pfx="girl"):
     d.path(circle(*f(-57, 4), f_args[2] * .13), CORAL, id=f"{pfx}-hair-tie")
     d.path(skin, SKIN, id=f"{pfx}-head")
     d.path(hair(f, "crop"), INK, id=f"{pfx}-hair")
-    d.path(circle(*f(30, -57), f_args[2] * .03), INK, id=f"{pfx}-eye")
+    happy_face(d, f, INK, size=f_args[2], id=f"{pfx}-face")
     return f
 
 
@@ -70,7 +70,7 @@ with d.group("listening-face"):
     e = [f(*p) for p in [(-19, -52), (-15, -65), (-4, -69), (5, -61), (2.4, -50.5), (-4.6, -43), (-6, -34.5)]]
     d.path(limb(e, [40, 44, 48, 48, 46, 42, 38]), CREAM, id="question-ear")
     d.path(circle(*f(-6.5, -25), 27), CREAM, id="question-dot-earring")
-    d.line(spline(mapped(f, [(22, -60), (28, -57.5), (35, -59.5)])), INK, 15, id="closed-eye")
+    happy_face(d, f, INK, size=560, id="expression")
 band(d, 1, CORAL)
 words(d, 180, ["முதலில் கவனி."], "Then listen, all the way through.", INK, INK, 124)
 brand(d, CREAM)

@@ -4,7 +4,7 @@ Contents: colour has jobs · building a palette · harmony that is not a formula
 
 ## Colour has jobs
 
-Before picking hues, write the jobs: ground, main subject, accent that carries the message, skin or material, type. Four to six colours normally cover it. A colour with no job goes.
+Before picking hues, write the jobs: ground, main subject, accent that carries the message, skin or material, type. Three to five colours normally cover it, not counting skin and white. A colour with no job goes.
 
 Share of area matters more than hue. A useful start is 60 ground, 25 main, 10 support, 5 accent. The accent appears where the idea happens and as few other places as possible.
 
@@ -13,7 +13,7 @@ Share of area matters more than hue. A useful start is 60 ground, 25 main, 10 su
 1. Start from something in the subject: rusted steel, rasam, a night with a lit phone. It gives a reason for the choice.
 2. Set the values first. In greyscale you should see at least three clear steps: light, middle, dark.
 3. Mix one loud colour with quieter neighbours. Five saturated colours cancel out.
-4. Replace black and white with a very dark and a very light version of the palette, unless hard black is the point.
+4. Replace black with a saturated deep colour from the palette, unless hard black is the point. See [grain-and-vibrance](grain-and-vibrance.md).
 5. Add one slightly wrong colour, such as pink beside brown or lilac beside orange. It is what makes the palette memorable.
 
 ## Harmony that is not a formula

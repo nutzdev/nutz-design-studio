@@ -91,6 +91,14 @@ class Layout(unittest.TestCase):
                 err = "\n".join(review_layout.review(b, p)["errors"])
                 self.assertIn(bad, err) if bad else self.assertEqual(err, "")
 
+    def test_flags_a_dark_design(self):
+        svg = '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 300"><rect width="300" height="300" fill="%s"/></svg>'
+        with tempfile.TemporaryDirectory() as t, render.browser() as b:
+            p = Path(t) / "l.svg"
+            for fill, bad in (("#14202E", True), ("#FFD02E", False), ("#4B32E0", False)):
+                p.write_text(svg % fill)
+                self.assertEqual(any("reads dark" in w for w in review_layout.review(b, p)["warnings"]), bad, fill)
+
     def test_carousel_catches_drift_and_repeats(self):
         bg = np.tile(np.linspace(0, 255, 100)[:, None, None], (1, 100, 3))
         t = lambda x: [{"box": [x, 0, 50, 10], "family": "A"}]
@@ -118,7 +126,7 @@ class Export(Tmp):
 
     def test_colour_is_exact(self):
         cli(S / "render.py", GAL / "11-typographic-noise" / "art.svg", "-o", self.t / "a.png")
-        self.assertEqual(tuple(arr(self.t / "a.png")[4, 4]), (0xD9, 0xF0, 0x4A))
+        self.assertEqual(tuple(arr(self.t / "a.png")[4, 4]), (0xE2, 0xFF, 0x3B))
 
     def test_print_pdf_boxes(self):
         from pypdf import PdfReader
@@ -211,6 +219,32 @@ class Kit(unittest.TestCase):
                   *[vk.hair(vk.head(0, 0)[1], h) for h in vk._HAIR]]
         for d in shapes:
             self.assertIsNone(validate_svg.path_problem(d)[0])
+
+    def test_grain_sits_on_the_shadow_side(self):
+        import re
+        d = vk.circle(100, 100, 80)
+        g = vk.grain(d, (60, 0), .8, 2)
+        self.assertEqual(g, vk.grain(d, (60, 0), .8, 2))
+        pts = np.array([[float(a), float(b)] for a, b in re.findall(r"M([\d.]+),([\d.]+)", g)])
+        self.assertGreater(len(pts), 200)
+        self.assertGreater(pts[:, 0].mean(), 115)                              # gathered on the right
+        self.assertLess(np.hypot(*(pts - 100).T).max(), 84)                    # and inside the shape
+
+    def test_halftone_grows_towards_the_shadow(self):
+        import re
+        g = vk.halftone(vk.rect(0, 0, 200, 200), (150, 0), 12)
+        dots = np.array([[float(a), float(r)] for a, r in re.findall(r"M([\d.]+),[\d.]+A([\d.]+)", g)])
+        self.assertGreater(dots[dots[:, 0] > 150][:, 1].mean(), dots[dots[:, 0] < 100][:, 1].mean())
+
+    def test_no_shadow_where_the_page_cuts_a_shape(self):
+        self.assertEqual(vk.grain(vk.Form(vk.rect(-50, -50, 300, 300), canvas=(200, 200)), (40, 40), .8), "")
+
+    def test_shaded_is_valid_vector(self):
+        doc = vk.Doc(200, 200, "t")
+        doc.shaded(vk.limb([(40, 40), (150, 150)], 50), "#FF5B22", "arm", "#D42A12", (20, 20), "#FFA25C")
+        with tempfile.TemporaryDirectory() as t:
+            doc.save(Path(t) / "a.svg")
+            self.assertEqual(validate_svg.check(Path(t) / "a.svg")[:2], ([], []))
 
     def test_blob_is_repeatable(self):
         self.assertEqual(vk.blob(0, 0, 9, 9, seed=3), vk.blob(0, 0, 9, 9, seed=3))

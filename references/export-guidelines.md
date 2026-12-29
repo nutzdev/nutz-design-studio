@@ -27,6 +27,8 @@ Grain changes only the raster. Keep it at 0.03 to 0.05 for flat colour. PNG file
 
 ## Platform sizes
 
+Ask for the size before every new design. This table helps to turn the answer into a canvas.
+
 | Placement | Size | Keep clear |
 |---|---|---|
 | Instagram portrait | 1080 × 1350 | Profile grid crops the edges; keep the subject central |

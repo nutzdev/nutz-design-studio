@@ -29,6 +29,9 @@ class Spec(unittest.TestCase):
         self.assertLess(len(self.body.splitlines()), 500)
         self.assertLess(len(self.body.split()) * 1.5, 5000)
 
+    def test_size_is_asked_before_the_workflow(self):
+        self.assertLess(self.body.index("## Ask for the size first"), self.body.index("## Workflow"))
+
     def test_eight_modes(self):
         self.assertEqual(len(list((ROOT / "references" / "design-modes").glob("*.md"))), 8)
 

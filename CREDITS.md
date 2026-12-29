@@ -56,6 +56,31 @@ The maintainer supplied 20 published works for study on 29 December 2026. Genera
 | [KEEP IT BEAUTIFUL Poster](https://www.behance.net/search/projects/tegtmeier) | Large cropped silhouettes in solid colour |
 | [Be Bold Illustration](https://www.lbbonline.com/work/167067) | A figure in front of giant letters |
 
+A second set of 20 works, on colour and print texture, was supplied the same day and studied on the same terms.
+
+| Work | Principle noted |
+|---|---|
+| [Risograph‑Style Graphic: “ANY TIME READY”](https://www.mdn.co.jp/design/tutorial/6144) | Three inks and their overprints on white |
+| [Creativity Comes From Within Poster](https://www.canva.com/templates/s/gen-z/?continuation=200) | Stipple softens simple forms on a pale ground |
+| [Define Design Festival 2024 Poster](https://www.behance.net/gallery/205436659/Define-Design-Festival-2024) | A dot screen models big forms |
+| [The Art of Bathing Poster](https://www.itsnicethat.com/news/lush-caterina-bianchini-graphic-design-201017) | Fine grain between pastel blocks |
+| [Risograph Motivational Poster](https://www.behance.net/gallery/156939203/Risograph-Series) | Two warm inks at low density |
+| [Shape Studies Volume 3](https://www.behance.net/gallery/205493509/Shape-Studies-Volume-3) | Speckled transitions between flat bars |
+| [Printed Festival 2024 Poster](https://www.theeditwales.com/theedit-articles/printed-festival-2024-a-celebration-of-creativity-at-chapter-arts-centre-cardiff) | Pink, yellow and white lead, black only contrasts |
+| [Short Run Comix & Arts Festival 10th Anniversary Poster](https://claudinsky.com/short-run-comix-arts-festival-2022-limited-edition-risograph-print) | Two inks on coloured paper |
+| [Tropical Pressure Festival 2023 Poster](https://www.behance.net/gallery/176566399/Tropical-Pressure-Festival-Brand-Assets) | One drawing, several spot colours |
+| [Take Up Space Poster](https://www.outregallery.com/products/take-up-space) | A loud ground behind a plain figure |
+| [FUTURA Digital Branding Illustration](https://www.behance.net/gallery/201914229/FUTURA-Digital-Branding-website-illustrations) | Lemon ground, light surfaces, bright figures |
+| [Have a Nice Future Poster](https://www.behance.net/gallery/224518651/Riso-Prints-20222023) | Print noise on flat scenery |
+| [Salt Lake Cathedral of Small Waves Poster](https://www.behance.net/joseberrio) | Warm shapes in a cool surround |
+| [Perspective Is Everything Poster](https://www.behance.net/gallery/206441315/Perspective-Is-Everything) | One ink on yellow |
+| [Hammer Out the Details Poster](https://www.behance.net/gallery/168668757/Slogan-Posters) | Stipple inside letters, clean ground |
+| [Nissan Kicks Summer Poster](https://www.behance.net/gallery/61358987/Nissan-Kicks/modules/360401569) | Halftone with a warm limited palette |
+| [Yeye Weller’s “My Girl” Risograph Poster](https://kiblind-atelier.com/products/yeye-weller-the-temptations-my-girl) | Screen texture across flat cartoon forms |
+| [The Burden of Life Illustration](https://dribbble.com/shots/25508539-Illustration-The-Struggles-of-Modern-Life) | Pattern instead of shadow |
+| [Anne Albert’s “Slow Down” Risograph Print](https://selekkt.com/anne-albert-slow-down-riso-druck-12-5-x-16-8-cm.html) | Two inks on cream |
+| [Festival Kontraban2: Ciudad Mutante](https://www.elmostrador.cl/cultura/agenda/2023/05/19/festival-kontraban2-en-liceo-de-aplicacion/) | Warm and lime fields, blue line |
+
 ## Fonts
 
 Source: <https://github.com/google/fonts> at commit `d50d12f162efc7bde4ce60f64b03949c56c9f317`. All are SIL Open Font License 1.1, unmodified, with embedding permission flag 0 (installable).

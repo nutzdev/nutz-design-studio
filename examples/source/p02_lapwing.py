@@ -2,7 +2,7 @@
 Idea: the trailing leg of the runner becomes the track, so the run leaves its own record behind."""
 from common import *
 
-CREAM, RED, BLUE, INK, SKIN, SKY = "#F6EFDC", "#EE4423", "#1D37C4", "#14132B", "#5A2F22", "#A9C7F2"
+CREAM, RED, BLUE, INK, SKIN, SKY = "#FFF6E0", "#FF4B2B", "#FFCF24", "#2B1CB0", "#8E4E31", "#7FD6FF"
 d = Doc(1080, 1920, "Every lap coaches the next", "A runner in full stride whose trailing leg widens and curves into a running track with lanes.")
 d.background(SKY)
 
@@ -25,6 +25,7 @@ with d.group("character-runner", transform="translate(0 88)"):
     skin, f = head(694, 748, 148, 14)
     d.path(skin, SKIN, id="head")
     d.path(hair(f, "crop"), INK, id="hair")
+    happy_face(d, f, INK, size=148)
     d.path(limb(mapped(f, [(-41, -66), (0, -80), (40, -76)]), 13, start="flat", end="flat"), CREAM, id="headband")
     d.path(limb([(690, 806), (760, 930), (900, 900), (968, 770)], [74, 66, 54, 38]), SKIN, id="front-arm")
     d.path(hand(966, 772, -66, 84, "grip"), SKIN, id="front-hand")

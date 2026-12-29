@@ -5,3 +5,4 @@ __pycache__/
 brand.json
 brand-config.json
 dist/
+*.outlined.svg

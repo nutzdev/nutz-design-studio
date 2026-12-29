@@ -2,7 +2,7 @@
 Idea: a river is the thread. Someone patient is sewing dry, split land back together."""
 from common import *
 
-SAND, CLAY, DARK, RIVER, LEAF, INK, SKIN, WHITE = "#F3E6D0", "#D9845B", "#5A2A22", "#2D6FB7", "#5E8C4A", "#1F1B24", "#7A452F", "#FFF8EC"
+SAND, CLAY, DARK, RIVER, LEAF, INK, SKIN, WHITE = "#FFE9B0", "#FF9A5C", "#C2306B", "#1E7BFF", "#12B76A", "#3A1FA0", "#9A5636", "#FFF8EC"
 d = Doc(1600, 1200, "Mending the land", "A figure pulls a giant needle threaded with a blue river, stitching a crack in dry land. Where the stitches hold, small plants grow.")
 d.background(SAND)
 with d.group("land"):
@@ -28,7 +28,7 @@ with d.group("character-mender"):
     sk, f = head(1130, 548, 150, -8); d.path(sk, SKIN, id="head")
     d.path("M1052,590C1062,540 1110,512 1158,524C1200,540 1212,600 1204,668C1198,740 1204,790 1212,850C1160,872 1080,868 1032,846C1050,760 1040,680 1052,590Z", WHITE, id="shirt")
     d.path(hair(f, "bun"), INK, id="hair")
-    d.line(spline(mapped(f, [(20, -59), (27, -56), (34, -59)])), INK, 4, id="eye")
+    happy_face(d, f, INK, size=150)
 with d.group("needle"):
     e = place(1352, 512, -76, 1.12)
     d.path("M" + pt(e(-60, 0)) + "C" + " ".join(pt(e(*p)) for p in ((-60, -22), (40, -20), (330, 0))) + "C" + " ".join(pt(e(*p)) for p in ((40, 20), (-60, 22), (-60, 0))) + "Z", INK, id="needle-body")
@@ -36,6 +36,6 @@ with d.group("needle"):
 with d.group("character-hands"):
     d.path(hand(1268, 712, -30, 66, "grip"), SKIN, id="far-hand")
     d.path(limb([(1090, 590), (1132, 706), (1236, 628), (1306, 452), (1388, 356)], [70, 64, 54, 44, 30]), SKIN, id="near-arm")
-    d.path(limb([(1090, 590), (1112, 660)], [84, 80]), "#E9D8BC", id="short-sleeve")
+    d.path(limb([(1090, 590), (1112, 660)], [84, 80]), "#FFDDB0", id="short-sleeve")
     d.path(hand(1382, 360, -42, 78, "grip"), SKIN, id="near-hand")
 save(d, "12-environment-mending")

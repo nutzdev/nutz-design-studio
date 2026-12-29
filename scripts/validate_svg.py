@@ -124,7 +124,7 @@ def check(path, size=None):
             nodes += segs
             if problem:
                 err.append(f"broken path {i or '(no id)'}: {problem}")
-            elif segs > MAX_SEGMENTS:
+            elif segs > MAX_SEGMENTS and not (i or "").startswith("grain"):
                 warn.append(f"path {i or '(no id)'} has {segs} segments; simplify it so it can be edited")
     for bad, why in (("image", "raster image: this is not vector artwork"), ("foreignObject", "foreignObject does not import into Illustrator or Figma"),
                      ("script", "script inside artwork")):

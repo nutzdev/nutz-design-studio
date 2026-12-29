@@ -43,6 +43,7 @@ d.save("potter.svg")
 | `limb_line`, `limb_bands` | Lines along a limb, stripes across it |
 | `spline(pts, closed)` | Smooth edge through points: clothes, water, hills |
 | `blob`, `leaf`, `arc_ring`, `circle`, `rect`, `poly` | Basic forms |
+| `grain`, `Doc.shaded` | Speckled shading that follows a form, as vector paths |
 | `head`, `hair`, `hand`, `shoe` | Starting forms for figures |
 | `place(x, y, angle, scale, flip)` | Rotate or mirror a prop without nested transforms |
 
@@ -53,14 +54,14 @@ The kit supplies forms, not finished characters. If several pieces start to shar
 - Fewest nodes that hold the curve. Three to five centre-line nodes make a limb. If a tube looks lumpy, remove nodes before you add any, or raise `per`.
 - A bend tighter than half the limb width folds the inner edge. Move the elbow out or narrow the limb there.
 - Close every filled path. Overlap neighbouring shapes by a few pixels, so no hairline shows between them.
-- Keep any path under 400 segments. The validator warns above that.
+- Keep any path under 400 segments. The validator warns above that, except for paths whose id starts with `grain`.
 - One decimal place is enough at these sizes.
 
 ## Colour and strokes
 
 - Flat fills as attributes, not CSS classes: more editors keep them.
 - Strokes only where a real line is meant. Convert to fills if the art will be scaled non-uniformly or cut.
-- No filters in the master. Add grain to raster exports with `render.py --grain`.
+- No filters in the master. For shading, use vector grain (`Doc.shaded`). For paper texture, use `render.py --grain` on the raster.
 - A gradient needs a reason, such as a sky or a heat scale. Flat colour is the default.
 
 ## Symbols

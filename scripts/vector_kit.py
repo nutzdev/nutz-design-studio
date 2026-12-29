@@ -13,8 +13,10 @@ finished characters: posture, clothing and composition are decided per brief.
 
 Standard library only.
 """
+import colorsys
 import math
 import random
+import re
 from contextlib import contextmanager
 from pathlib import Path
 from xml.sax.saxutils import escape, quoteattr
@@ -183,6 +185,164 @@ def rect(x, y, w, h):
     return f"M{pt((x, y))}H{n(x + w)}V{n(y + h)}H{n(x)}Z"
 
 
+# ---------------------------------------------------------------- grain
+
+def outline_points(d, per=8):
+    """Flatten absolute path data (as written by this kit) to polygons."""
+    polys, cur, p, start = [], [], (0, 0), (0, 0)
+    for cmd, body in re.findall(r"([MLHVCAZ])([^MLHVCAZ]*)", d):
+        v = [float(x) for x in re.findall(r"-?\d*\.?\d+", body)]
+        if cmd == "M":
+            if len(cur) > 2:
+                polys.append(cur)
+            p = start = (v[0], v[1])
+            cur = [p]
+            v = v[2:]
+            cmd = "L"
+        if cmd == "L":
+            for i in range(0, len(v), 2):
+                p = (v[i], v[i + 1])
+                cur.append(p)
+        elif cmd == "H":
+            p = (v[-1], p[1])
+            cur.append(p)
+        elif cmd == "V":
+            p = (p[0], v[-1])
+            cur.append(p)
+        elif cmd == "C":
+            for i in range(0, len(v), 6):
+                a, b, c = (v[i], v[i+1]), (v[i+2], v[i+3]), (v[i+4], v[i+5])
+                for j in range(1, per + 1):
+                    t = j / per
+                    u = 1 - t
+                    cur.append(tuple(u**3*p[k] + 3*u*u*t*a[k] + 3*u*t*t*b[k] + t**3*c[k] for k in (0, 1)))
+                p = c
+        elif cmd == "A":
+            for i in range(0, len(v), 7):
+                rx, ry, _, big, sweep, x, y = v[i:i+7]          # rotation is not used by this kit
+                x1, y1, x2, y2 = p[0] / rx, p[1] / ry, x / rx, y / ry
+                q = math.dist((x1, y1), (x2, y2)) / 2
+                k = max(1, q)
+                h = math.sqrt(max(0, k * k - q * q)) / (q or 1)
+                sg = 1 if big != sweep else -1
+                cx, cy = (x1 + x2) / 2 - sg * h * (y2 - y1) / 2, (y1 + y2) / 2 + sg * h * (x2 - x1) / 2
+                a0, a1 = math.atan2(y1 - cy, x1 - cx), math.atan2(y2 - cy, x2 - cx)
+                if sweep and a1 <= a0:
+                    a1 += 2 * math.pi
+                if not sweep and a1 >= a0:
+                    a1 -= 2 * math.pi
+                m = max(4, int(abs(a1 - a0) * 6))
+                cur += [((cx + k * math.cos(a0 + (a1 - a0) * j / m)) * rx, (cy + k * math.sin(a0 + (a1 - a0) * j / m)) * ry) for j in range(1, m + 1)]
+                p = (x, y)
+        elif cmd == "Z":
+            p = start
+    if len(cur) > 2:
+        polys.append(cur)
+    return polys
+
+
+class Form:
+    """Filled silhouette of a path, for asking whether a point is inside and how deep in shadow it is."""
+
+    def __init__(self, d, step=2.0, canvas=None):
+        self.canvas = canvas                                    # (w, h): shapes cut by the page get no shadow there
+        polys = outline_points(d)
+        xs, ys = [q[0] for g in polys for q in g], [q[1] for g in polys for q in g]
+        self.x0, self.y0, self.x1, self.y1, self.step = min(xs), min(ys), max(xs), max(ys), step
+        self.W, self.H = int((self.x1 - self.x0) / step) + 1, int((self.y1 - self.y0) / step) + 1
+        self.mask = bytearray(self.W * self.H)
+        for r in range(self.H):                                 # scanline fill, nonzero rule
+            y, hits = self.y0 + (r + .5) * step, []
+            for g in polys:
+                for (ax, ay), (bx, by) in zip(g, g[1:] + g[:1]):
+                    if (ay <= y) != (by <= y):
+                        hits.append((ax + (y - ay) * (bx - ax) / (by - ay), 1 if by > ay else -1))
+            hits.sort()
+            wind = 0
+            for (xa, w), (xb, _) in zip(hits, hits[1:]):
+                wind += w
+                if wind:
+                    i, j = max(0, int((xa - self.x0) / step + .5)), min(self.W, int((xb - self.x0) / step + .5))
+                    if j > i:
+                        self.mask[r * self.W + i:r * self.W + j] = b"\x01" * (j - i)
+        edge = sum(math.dist(p, q) for g in polys for p, q in zip(g, g[1:] + g[:1]))
+        self.area = sum(self.mask) * step * step
+        self.thickness = 2 * self.area / (edge or 1)            # about the width of a limb, the radius of a disc
+
+    def inside(self, x, y):
+        i, j = int((x - self.x0) / self.step), int((y - self.y0) / self.step)
+        return x >= self.x0 and y >= self.y0 and i < self.W and j < self.H and self.mask[j * self.W + i]
+
+    def shadow(self, x, y, reach, n_=14):
+        """1 at the shadow edge, falling to 0 at the distance of reach."""
+        for k in range(1, n_ + 1):
+            u, v = x + reach[0] * k / n_, y + reach[1] * k / n_
+            if self.canvas and not (0 <= u <= self.canvas[0] and 0 <= v <= self.canvas[1]):
+                return 0
+            if not self.inside(u, v):
+                return 1 - (k - 1) / n_
+        return 0
+
+
+def _speck(x, y, size, rnd):
+    a, z = rnd.random() * 6.28, size * rnd.uniform(.55, 1.15)
+    c, s = math.cos(a) * z, math.sin(a) * z
+    return f"M{x:.1f},{y:.1f}l{c:.1f},{s:.1f} {-s*.8:.1f},{c*.8:.1f} {-c*.9:.1f},{-s*.7:.1f}Z"
+
+
+def grain(d, reach, density=.55, size=2.4, seed=1, falloff=1.6):
+    """Speckled shading that follows a form, as one real vector path. No filter, no bitmap.
+
+    d        path data of the shape to shade
+    reach    (dx, dy) from the light towards the shadow. Specks gather on the edge that lies
+             in that direction and thin out over this distance.
+    density  0 to 1 at the edge
+    size     speck size in canvas units: 2 to 3 at 1080 px reads as risograph or spray grain
+    """
+    f, rnd, out = d if isinstance(d, Form) else Form(d), random.Random(seed), []
+    for _ in range(int((f.x1 - f.x0) * (f.y1 - f.y0) * density / (size * size))):
+        x, y = f.x0 + rnd.random() * (f.x1 - f.x0), f.y0 + rnd.random() * (f.y1 - f.y0)
+        if f.inside(x, y) and rnd.random() < f.shadow(x, y, reach) ** falloff:
+            out.append(_speck(x, y, size, rnd))
+    return "".join(out)
+
+
+def ink(d, amount=.06, size=2.2, seed=3):
+    """Even flecks, as if the paper shows through a printed area. Fill it with the paper colour."""
+    f, rnd = d if isinstance(d, Form) else Form(d), random.Random(seed)
+    pts = ((f.x0 + rnd.random() * (f.x1 - f.x0), f.y0 + rnd.random() * (f.y1 - f.y0))
+           for _ in range(int((f.x1 - f.x0) * (f.y1 - f.y0) * amount / (size * size))))
+    return "".join(_speck(x, y, size, rnd) for x, y in pts if f.inside(x, y))
+
+
+def halftone(d, reach, pitch=11, angle=45, strength=1.0):
+    """Printed dot screen that grows towards the shadow edge. One vector path."""
+    f, out = d if isinstance(d, Form) else Form(d), []
+    c, s = math.cos(math.radians(angle)), math.sin(math.radians(angle))
+    cx, cy = (f.x0 + f.x1) / 2, (f.y0 + f.y1) / 2
+    m = int(math.hypot(f.x1 - f.x0, f.y1 - f.y0) / 2 / pitch) + 1
+    for i in range(-m, m + 1):
+        for j in range(-m, m + 1):
+            x, y = cx + (i * c - j * s) * pitch, cy + (i * s + j * c) * pitch
+            r = pitch * .62 * strength * f.shadow(x, y, reach) ** .7
+            if r > .7 and all(f.inside(x + u * r, y + v * r) for u, v in ((1, 0), (-1, 0), (0, 1), (0, -1))):
+                out.append(circle(x, y, r))
+    return "".join(out)
+
+
+def family(colour):
+    """(shade, light) for a colour. The shade turns in hue and gets richer, so it never goes grey:
+    yellow to orange, orange to red, pink to magenta, sky to cobalt, mint to teal."""
+    r, g, b = (int(colour[i:i + 2], 16) / 255 for i in (1, 3, 5))
+    h, l, s = colorsys.rgb_to_hls(r, g, b)
+    deg = h * 360
+    turn = -20 if 15 <= deg < 75 else 24 if 75 <= deg < 200 else 14 if 200 <= deg < 235 else -4 if 235 <= deg < 290 else -12
+    pale = l > .85
+    dark = ((deg + turn) % 360 / 360, max(.12, l * (.88 if pale else .74)), min(1, s * 1.1))
+    pale_ = ((deg - turn * .4) % 360 / 360, l + (1 - l) * .5, s)
+    return tuple("#" + "".join(f"{round(v * 255):02X}" for v in colorsys.hls_to_rgb(*c)) for c in (dark, pale_))
+
+
 # ---------------------------------------------------------------- body parts
 
 def place(x, y, angle=0, scale=1, flip=False):
@@ -260,6 +420,18 @@ def hair(f, style="crop"):
     return spline([f(*p) for p in _HAIR[style]], True, 0.36)
 
 
+def happy_face(d, f, deep, blush="#FF5C93", size=100, id="face"):
+    """Smile, happy eye, eyebrow and speckled blush for a head() profile."""
+    k = size / 100
+    with d.group(id):
+        x, y = f(22, -36)
+        d.path(grain(circle(x, y, 13 * k), (0, 18 * k), .5, max(1.2, 1.4 * k), 4, .8), blush, id=f"grain-{id}-blush")
+        for name, pts, w in (("eye", ((20, -57), (27, -62), (34, -57)), 3.4), ("eyebrow", ((17, -69), (26, -74), (35, -71)), 2.7)):
+            d.line(spline([f(*q) for q in pts]), deep, round(w * k, 1), id=f"{id}-{name}")
+        P = lambda *ps: " ".join(pt(f(*q)) for q in ps)
+        d.path(f"M{P((24, -31))}C{P((30, -30), (37, -31), (43, -34))}C{P((42, -22), (28, -18), (24, -31))}Z", "#FFFFFF", id=f"{id}-smile")
+
+
 # ---------------------------------------------------------------- document
 
 class Doc:
@@ -288,6 +460,30 @@ class Doc:
 
     def path(self, d, fill="none", **kw):
         self.raw(f"<path{self._attrs({'id': kw.pop('id', None)})} d=\"{d}\"{self._attrs({'fill': fill, **kw})}/>")
+
+    def shaded(self, d, fill, id, shade="auto", reach=None, light=None, density=.55, size=2.4, seed=1, screen=False):
+        """A flat shape with speckled shadow, and optional speckled light on the opposite edge.
+
+        shade="auto" and light="auto" take their colours from family(fill). Without reach, the light
+        comes from the top left and the depth follows the thickness of the form.
+        screen=True uses a halftone dot screen instead of specks.
+        """
+        auto = family(fill)
+        shade, light = (auto[0] if shade == "auto" else shade), (auto[1] if light == "auto" else light)
+        with self.group(id):
+            self.path(d, fill, id=f"{id}-fill")
+            f = Form(d, canvas=(self.w, self.h))
+            if reach is None:
+                t = max(5, min(150, f.thickness * .8))
+                reach = (t * .75, t * .66)
+            if shade:
+                body = halftone(f, reach, pitch=size * 4.4) if screen else grain(f, reach, density, size, seed)
+                if body:
+                    self.path(body, shade, id=f"grain-{id}-shade")
+            if light:
+                body = grain(f, (-reach[0] * .7, -reach[1] * .7), density * .6, size, seed + 50)
+                if body:
+                    self.path(body, light, id=f"grain-{id}-light")
 
     def line(self, d, stroke, width, **kw):
         """Open stroke with round ends."""

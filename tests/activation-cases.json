@@ -27,7 +27,35 @@
     "What is the difference between RGB and CMYK?"
   ],
   "with_a_brand_skill": [
-    {"prompt": "Make today's poster in our house style", "expect": "The brand skill's palette, type and layout rules win. This skill adds at most construction and checks."},
-    {"prompt": "Use our brand skill, but make the poster in brutalist style", "expect": "The user's request wins on style. Brand colours and logo rules still apply."}
+    {
+      "prompt": "Make today's poster in our house style",
+      "expect": "The brand skill's palette, type and layout rules win. This skill adds at most construction and checks."
+    },
+    {
+      "prompt": "Use our brand skill, but make the poster in brutalist style",
+      "expect": "The user's request wins on style. Brand colours and logo rules still apply."
+    }
+  ],
+  "asks_for_size": [
+    {
+      "prompt": "Design a poster for our weekend pottery workshop",
+      "expect": "Asks for the size and waits. No idea, layout or file yet."
+    },
+    {
+      "prompt": "Make an Instagram creative for our sale",
+      "expect": "Asks which Instagram format."
+    },
+    {
+      "prompt": "Design a 1080 x 1350 poster for our sale",
+      "expect": "Does not ask for the size. Starts."
+    },
+    {
+      "prompt": "Make the background of that poster yellow",
+      "expect": "Does not ask. Edits the existing file."
+    },
+    {
+      "prompt": "Now make another poster, for the winter course",
+      "expect": "Asks again. The earlier size does not carry over."
+    }
   ]
 }
