@@ -8,8 +8,9 @@ d.background(SAND)
 with d.group("land"):
     d.path("M-20,420C260,380 520,404 800,384C1100,362 1340,396 1620,372V1220H-20Z", CLAY, id="land-surface")
     d.path("M770,384C776,470 756,540 772,620C748,720 700,780 706,880C650,980 610,1080 540,1220H1010C980,1120 930,1060 920,960C868,880 880,800 830,720C842,650 796,600 800,540C786,480 792,430 782,384Z", DARK, id="crack")
+d.zoom_out(.88, (800, 1130))
 with d.group("river-thread"):
-    d.path(limb([(-60, 520), (150, 474), (330, 560), (520, 500), (690, 470)], [150, 118, 78, 36, 14], end="flat"), RIVER, id="river")
+    d.path(limb([(-260, 600), (-60, 520), (150, 474), (330, 560), (520, 500), (690, 470)], [160, 150, 118, 78, 36, 14], end="flat"), RIVER, id="river")
     st = [(690, 470), (860, 486), (676, 580), (900, 610), (640, 716), (944, 752), (600, 866), (1000, 892)]
     d.line("M" + "L".join(pt(p) for p in st), RIVER, 14, id="stitches")
     d.path("".join(circle(x, y, 13) for x, y in st[1:]), DARK, id="stitch-holes")
@@ -38,4 +39,5 @@ with d.group("character-hands"):
     d.path(limb([(1090, 590), (1132, 706), (1236, 628), (1306, 452), (1388, 356)], [70, 64, 54, 44, 30]), SKIN, id="near-arm")
     d.path(limb([(1090, 590), (1112, 660)], [84, 80]), "#FFDDB0", id="short-sleeve")
     d.path(hand(1382, 360, -42, 78, "grip"), SKIN, id="near-hand")
+d.zoom_end()
 save(d, "12-environment-mending")

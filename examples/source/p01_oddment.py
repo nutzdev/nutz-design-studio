@@ -6,6 +6,7 @@ INK, PINK, ORANGE, MUSTARD, TEAL, SKIN, CREAM = "#4A1FB8", "#FFB6D2", "#FF5A1F",
 d = Doc(1080, 1350, "Carts wander. Reach out.", "A shopkeeper leans from a shop window and stretches one very long striped arm across the poster to hold the string of a shopping cart that is floating away.")
 d.background(PINK)
 
+d.zoom_out(.9, (0, 1350))
 with d.group("shop"):
     d.path(rect(-10, 770, 420, 600), INK, id="shop-wall")
     d.path("M60,1190V950C60,850 130,812 208,812C290,812 356,850 356,950V1190Z", MUSTARD, id="shop-window")
@@ -53,8 +54,9 @@ with d.group("falling-goods"):
     d.path(up, ORANGE, id="shoe")
     d.path(sole, INK, id="shoe-sole")
 
+d.zoom_end()
 with d.group("typography"):
     d.lines(64, 176, ["Carts", "wander.", "Reach", "out."], 132, .93, INK, "Young Serif", id="headline", tracking=-.02)
     d.lines(548, 1246, ["Cart recovery sends one", "well-timed nudge, then stops."], 32, 1.24, INK, "Bricolage Grotesque", 500, id="support")
-    d.text(64, 1285, "Oddment", 46, CREAM, "Young Serif", id="brand")
+    d.text(64, 1292, "Oddment", 46, CREAM, "Young Serif", id="brand")
 save(d, "01-ecommerce-cart-recovery")

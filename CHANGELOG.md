@@ -2,6 +2,15 @@
 
 Format: [Keep a Changelog](https://keepachangelog.com). Versions follow semantic versioning.
 
+## [1.2.0] - 2026-12-29
+
+### Added
+- `zoom_out()` in the vector kit, and a framing check in `review_layout.py`.
+
+### Changed
+- Artwork is framed slightly zoomed out by default, with air on every side. Tight crops need a reason.
+- Gallery scenes reframed to match.
+
 ## [1.1.0] - 2026-12-29
 
 ### Added

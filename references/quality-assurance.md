@@ -26,6 +26,7 @@ Look at full size, then at about 200 px wide.
 - [ ] Does type run over artwork anywhere? Look at every line end.
 - [ ] Faces, wrists, elbows, feet: does anything bend the wrong way or show a seam?
 - [ ] Slivers, near-touches, shapes that stop short of the canvas edge
+- [ ] Framing: is there air on every side, and is the whole subject visible?
 - [ ] Lumpy curves
 - [ ] Dark on dark or light on light where two objects meet
 - [ ] Unplanned empty corner, or a layout that sits in the middle of nothing

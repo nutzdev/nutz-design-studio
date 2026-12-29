@@ -8,6 +8,7 @@ d = Doc(1600, 1200, "Bring it broken", "A large headline with one letter fallen 
 d.background(GROUND)
 B = "Bricolage Grotesque"
 S = 236
+d.zoom_out(.9, (800, 620))
 with d.group("lettering-headline"):
     d.text(800, 470, "BRING IT", S, INK, B, 800, id="headline-1", anchor="middle", tracking=-.03)
     tr = -.03 * S
@@ -46,4 +47,5 @@ with d.group("typography"):
     d.text(860, 896, "Repair fair", 72, INK, B, 800, id="event", tracking=-.02)
     d.text(862, 946, "Saturday, 10 to 4", 42, INK, B, 600, id="time")
     d.text(862, 994, "Mend Street Hall", 42, INK, B, 600, id="place")
+d.zoom_end()
 save(d, "15-crowd-repair-fair")

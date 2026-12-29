@@ -5,7 +5,7 @@ license: Apache-2.0. See LICENSE, NOTICE and CREDITS.md. Bundled fonts are OFL-1
 compatibility: Python 3.9+. Rendering needs Playwright with Chromium, or rsvg-convert. Works offline; no paid API.
 metadata:
   display-name: Nutz Design Studio
-  version: "1.1.0"
+  version: "1.2.0"
   author: Gowtham Krishnamoorthy
   organisation: Nutz Technovation Private Limited
   website: https://nutz.in
@@ -55,7 +55,7 @@ Beyond the size, ask only when a wrong guess would waste the work, such as a mis
 
 **2. Direct.** Find the idea before the style. Write three different metaphors, throw away the first one that anybody would think of, and keep the one that still works with the headline covered. Then pick a mode from the table below, a palette of 3 to 5 colours with jobs, on a light or bright ground unless the brand or message calls for dark, and one or two typefaces. → [design-philosophy](references/design-philosophy.md), [colour-theory](references/colour-theory.md), [grain-and-vibrance](references/grain-and-vibrance.md)
 
-**3. Compose.** Decide the focal point, the reading order and where the empty space goes, in canvas coordinates. Reserve space for type before drawing. If the subject and the headline want the same place, move one now, or make them one object. → [type-image-integration](references/type-image-integration.md)
+**3. Compose.** Decide the focal point, the reading order and where the empty space goes, in canvas coordinates. Reserve space for type before drawing. **Frame it slightly zoomed out:** the whole scene visible, with air on every side (below). If the subject and the headline want the same place, move one now, or make them one object. → [type-image-integration](references/type-image-integration.md)
 
 **4. Draw.** Build the artwork as named SVG groups. Use `scripts/vector_kit.py` for limbs, hands, heads, blobs, stripes and grain shading, or write paths by hand. Give figures and main objects speckled form shading unless the mode or brand calls for flat colour. → [illustration-style-guide](references/illustration-style-guide.md), [vector-construction](references/vector-construction.md)
 
@@ -74,6 +74,16 @@ Then open the PNG and look at it. The scripts find clipped type, collisions, wea
 **7. Improve.** Fix every fault, then make one pass on the weakest part of the drawing. Refine or remove before adding. Render again after every change. Expect two to four rounds.
 
 **8. Deliver.** Send the SVG master and the exports asked for. Add an outlined copy (`scripts/outline_text.py`) when the recipient may not have the fonts. Say what the idea is in a sentence or two, list assumptions, and report only checks you ran. → [export-guidelines](references/export-guidelines.md)
+
+## Framing: slightly zoomed out
+
+This is the default for every design, small tiles and icons included.
+
+- Show the whole figure and the whole object. The main artwork takes about 60 to 75% of the page in its longer direction, and less when there is a headline.
+- Leave at least 8% of the page clear between the artwork and each edge, and the same between separate objects.
+- Only things with a reason may leave the page: the ground, a road, an arm that comes in from outside. Nothing else touches or nearly touches an edge.
+- If a finished piece feels full, make the artwork smaller before removing parts: `d.zoom_out(.85, anchor)` … `d.zoom_end()`.
+- Crop in close only when the user asks or when the crop itself is the idea.
 
 ## Choose a mode
 

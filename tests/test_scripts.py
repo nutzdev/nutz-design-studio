@@ -239,6 +239,24 @@ class Kit(unittest.TestCase):
     def test_no_shadow_where_the_page_cuts_a_shape(self):
         self.assertEqual(vk.grain(vk.Form(vk.rect(-50, -50, 300, 300), canvas=(200, 200)), (40, 40), .8), "")
 
+    def test_zoom_out_keeps_the_anchor_and_the_page_edge(self):
+        import re
+        doc = vk.Doc(1000, 1000, "t")
+        doc.zoom_out(.8, (500, 900))
+        tx, ty, s = map(float, re.search(r"translate\(([\d.-]+) ([\d.-]+)\) scale\(([\d.]+)\)", doc.out[-1]).groups())
+        self.assertEqual((500 * s + tx, 900 * s + ty), (500, 900))
+        self.assertAlmostEqual(doc.page[2] * s + tx, 1000)
+        doc.zoom_end()
+        self.assertEqual(doc.page, (0, 0, 1000, 1000))
+
+    def test_flags_tight_framing(self):
+        svg = '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 300"><rect id="background" width="300" height="300" fill="#FFD02E"/><rect id="shop" x="%d" y="%d" width="%d" height="%d" fill="#FF5C9A"/></svg>'
+        with tempfile.TemporaryDirectory() as t, render.browser() as b:
+            p = Path(t) / "l.svg"
+            for box, bad in (((5, 5, 290, 290), True), ((50, 50, 200, 200), False)):
+                p.write_text(svg % box)
+                self.assertEqual(any("tight framing" in w for w in review_layout.review(b, p)["warnings"]), bad)
+
     def test_shaded_is_valid_vector(self):
         doc = vk.Doc(200, 200, "t")
         doc.shaded(vk.limb([(40, 40), (150, 150)], 50), "#FF5B22", "arm", "#D42A12", (20, 20), "#FFA25C")

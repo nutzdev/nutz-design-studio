@@ -7,6 +7,7 @@ d = Doc(1200, 627, "Eighteen months of runway", "A founder pushes a huge roll of
 d.background(PAPER)
 with d.group("cliff"):
     d.path("M-10,474H640C652,500 628,530 640,560C650,590 630,612 634,640H-10Z", FOREST, id="cliff-shape")
+d.zoom_out(.9, (0, 490))
 with d.group("runway"):
     d.path(poly([(-10, 414), (900, 414), (860, 484), (-10, 484)]), INK, id="runway-surface")
     d.path(poly([(-10, 484), (860, 484), (860, 496), (-10, 496)]), CLAY, id="runway-edge")
@@ -30,6 +31,7 @@ with d.group("character-founder"):
     d.path(spline([(524, 316), (556, 262), (612, 214), (662, 212), (684, 246), (650, 296), (598, 342), (548, 350)], True, .32), CLAY, id="torso")
     s_, f = head(664, 232, 78, 32); d.path(s_, SKIN, id="head"); d.path(hair(f, "quiff"), INK, id="hair"); happy_face(d, f, INK, size=78)
     d.path(limb([(648, 240), (664, 312), (728, 290), (752, 258)], [38, 34, 28, 20]), "#E0431F", id="near-arm"); d.path(hand(750, 260, -30, 38, "flat"), SKIN, id="near-hand")
+d.zoom_end()
 with d.group("typography"):
     d.lines(56, 104, ["18 months of", "runway, and", "still unrolling."], 64, 1.02, INK, "Bricolage Grotesque", 700, id="headline", tracking=-.02)
     d.text(56, 552, "Our seed round has closed.", 27, PAPER, "Bricolage Grotesque", 500, id="support")

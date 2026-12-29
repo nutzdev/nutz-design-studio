@@ -20,7 +20,7 @@ class Doc(vector_kit.Doc):
         id = kw.get("id")
         if not (self.texture and id and fill.startswith("#") and "stroke" not in kw) or id.startswith("grain") or any(q in id for q in self.plain):
             return
-        f = Form(d, canvas=(self.w, self.h))
+        f = Form(d, canvas=self.page)
         if f.thickness < 9:
             return
         t = max(6, min(130, f.thickness * .8))

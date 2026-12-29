@@ -5,6 +5,7 @@ from common import *
 PLUM, CREAM, NOODLE, JADE, CHILLI, INK, SKIN = "#B0124F", "#FFF8E4", "#FFD43B", "#00A88F", "#FF4A1F", "#8A1248", "#B9683F"
 d = Doc(1080, 1350, "Let it pour. Monsoon broths at Saaral.", "A large cream cloud rains wavy noodles into a bowl of broth while a hand with chopsticks catches a few strands.")
 d.background("#FF5C9A")
+d.zoom_out(.87, (540, 1150))
 with d.group("noodle-rain"):
     for i in range(9):
         x = 262 + i * 66
@@ -24,14 +25,15 @@ with d.group("bowl"):
         k = 1 - abs(i - 3) * .13
         d.path(f"M{n(x)},{n(1010)}C{n(x+30)},{n(1046)} {n(x+30)},{n(1046+34*k)} {n(x)},{n(1056+40*k)}C{n(x-30)},{n(1046+34*k)} {n(x-30)},{n(1046)} {n(x)},{n(1010)}Z", CREAM if i % 2 else NOODLE, id=f"bowl-drop-{i+1}")
 with d.group("hand-with-chopsticks"):
-    d.path(limb([(1120, 850), (1010, 760), (936, 724)], [96, 74, 52]), CHILLI, id="sleeve")
+    d.path(limb([(1330, 960), (1160, 872), (1010, 760), (936, 724)], [120, 108, 76, 52]), CHILLI, id="sleeve")
     d.path(limb([(966, 742), (930, 722)], [56, 46], start="flat"), SKIN, id="wrist")
     d.path(limb([(1000, 640), (606, 772)], [17, 11]), JADE, id="chopstick-far")
     d.path(hand(934, 724, 200, 104, "grip"), SKIN, id="hand")
     d.path(limb([(1016, 690), (610, 800)], [17, 11]), JADE, id="chopstick-near")
     d.path(limb([(872, 716), (846, 716), (828, 746)], [23, 21, 17]), SKIN, id="index-finger")
+d.zoom_end()
 with d.group("typography"):
-    d.lines(540, 300, ["Let it", "pour."], 142, .92, PLUM, "Young Serif", id="headline", anchor="middle", tracking=-.02)
+    d.lines(540, 410, ["Let it", "pour."], 124, .92, PLUM, "Young Serif", id="headline", anchor="middle", tracking=-.02)
     d.text(64, 1306, "Saaral Noodle House", 34, "#5A0730", "Young Serif", id="brand")
     d.text(1016, 1306, "Monsoon broths, June to September", 30, "#5A0730", "Bricolage Grotesque", 500, id="support", anchor="end")
 save(d, "08-restaurant-monsoon")

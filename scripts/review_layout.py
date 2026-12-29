@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Measure the rendered design: clipped type, colliding type, contrast, margins, brightness, carousel consistency.
+"""Measure the rendered design: clipped type, colliding type, contrast, margins, brightness, framing, carousel consistency.
 
     python scripts/review_layout.py art.svg --margin 60
     python scripts/review_layout.py slide-*.svg --margin 72 --carousel
@@ -36,6 +36,15 @@ JS = """() => [...document.querySelectorAll('svg text')].map((t, i) => {
     size: parseFloat(c.fontSize) * Math.abs(m.d || 1), weight: +c.fontWeight, family: c.fontFamily,
     box: [r.left, top, r.right, bot]};
 }).filter(t => t.text)"""
+
+
+FRAME_JS = """() => { const s = document.querySelector('svg'), W = innerWidth, H = innerHeight;
+  const skip = /background|ground|floor|grain|water|surface|land|sky|band/i; let b = [W, H, 0, 0];
+  for (const e of s.querySelectorAll('path,rect,circle,ellipse,polygon')) {
+    if (e.closest('defs') || skip.test(e.id) || (e.closest('g[id]') && /typography|lettering/.test(e.closest('g[id]').id))) continue;
+    const r = e.getBoundingClientRect(); if (!r.width && !r.height) continue;
+    b = [Math.min(b[0], r.left), Math.min(b[1], r.top), Math.max(b[2], r.right), Math.max(b[3], r.bottom)]; }
+  return [(Math.min(b[2], W) - Math.max(b[0], 0)) / W, (Math.min(b[3], H) - Math.max(b[1], 0)) / H]; }"""
 
 
 def lum(c):
@@ -80,6 +89,7 @@ def review(b, path, margin=0, allow=(), allow_dark=False):
     texts = [t for t in page.evaluate(JS) if not t["id"].startswith("decor")]
     shot = lambda: np.asarray(Image.open(io.BytesIO(page.screenshot())).convert("RGB")).astype(float)
     full = shot()
+    fw, fh = page.evaluate(FRAME_JS)
     page.add_style_tag(content="svg text{visibility:hidden!important}")
     speckled = shot()
     page.add_style_tag(content="svg [id^=grain]{visibility:hidden!important}")
@@ -91,6 +101,8 @@ def review(b, path, margin=0, allow=(), allow_dark=False):
         warn.append(f"reads dark: {mood['dark_share']:.0%} of the picture is very dark. Lift the ground or a large shape, or pass --allow-dark if the brief wants it")
     elif mood["grey_share"] > .6 and mood["light"] < 70 and not allow_dark:
         warn.append("reads muted: most of the picture is mid-tone and low in colour")
+    if fw > .92 and fh > .86:
+        warn.append(f"tight framing: the artwork takes {fw:.0%} of the width and {fh:.0%} of the height. Zoom out, unless the crop is the idea")
     for t in texts:
         x0, y0, x1, y1 = t["box"]
         name = f"{t['id']} \"{t['text']}\""
@@ -135,7 +147,7 @@ def review(b, path, margin=0, allow=(), allow_dark=False):
                 # Same column, neighbouring baselines: ink boxes may touch without the letters touching
                 (warn if oy < min(a["size"], c["size"]) * .3 else err).append(
                     f"type boxes overlap by {oy:.0f}px: {a['id']} and {c['id']}")
-    return {"file": str(path), "size": [w, h], "errors": err, "warnings": warn, "texts": texts, "brightness": mood, "_bg": bg}
+    return {"file": str(path), "size": [w, h], "errors": err, "warnings": warn, "texts": texts, "brightness": mood, "artwork": [round(fw, 2), round(fh, 2)], "_bg": bg}
 
 
 def carousel(reps):
@@ -187,7 +199,7 @@ def main():
         for r in reps:
             low = min((t["contrast"] for t in r["texts"] if "contrast" in t), default=None)
             print(f"{'FAIL' if r['errors'] else 'warn' if r['warnings'] else 'ok  '}  {r['file']}  text={len(r['texts'])}"
-                  + (f"  lowest_contrast={low}" if low else "") + f"  lightness={r['brightness']['light']:.0f}  dark={r['brightness']['dark_share']:.0%}")
+                  + (f"  lowest_contrast={low}" if low else "") + f"  lightness={r['brightness']['light']:.0f}  dark={r['brightness']['dark_share']:.0%}  artwork={r['artwork'][0]:.0%}x{r['artwork'][1]:.0%}")
             for x in r["errors"]:
                 print("      error:", x)
             for x in r["warnings"]:

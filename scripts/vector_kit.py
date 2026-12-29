@@ -245,7 +245,8 @@ class Form:
     """Filled silhouette of a path, for asking whether a point is inside and how deep in shadow it is."""
 
     def __init__(self, d, step=2.0, canvas=None):
-        self.canvas = canvas                                    # (w, h): shapes cut by the page get no shadow there
+        # (w, h) or (x0, y0, x1, y1): shapes cut by the page get no shadow there
+        self.canvas = (0, 0, *canvas) if canvas and len(canvas) == 2 else canvas
         polys = outline_points(d)
         xs, ys = [q[0] for g in polys for q in g], [q[1] for g in polys for q in g]
         self.x0, self.y0, self.x1, self.y1, self.step = min(xs), min(ys), max(xs), max(ys), step
@@ -277,7 +278,7 @@ class Form:
         """1 at the shadow edge, falling to 0 at the distance of reach."""
         for k in range(1, n_ + 1):
             u, v = x + reach[0] * k / n_, y + reach[1] * k / n_
-            if self.canvas and not (0 <= u <= self.canvas[0] and 0 <= v <= self.canvas[1]):
+            if self.canvas and not (self.canvas[0] <= u <= self.canvas[2] and self.canvas[1] <= v <= self.canvas[3]):
                 return 0
             if not self.inside(u, v):
                 return 1 - (k - 1) / n_
@@ -441,6 +442,7 @@ class Doc:
         self.w, self.h, self.bleed = w, h, bleed
         self.title, self.desc = title, desc
         self.out, self.defs, self.level = [], [], 1
+        self.page = (0, 0, w, h)                                # the page in current drawing coordinates
 
     def raw(self, s):
         self.out.append("  " * self.level + s)
@@ -458,6 +460,20 @@ class Doc:
         self.level -= 1
         self.raw("</g>")
 
+    def zoom_out(self, scale=.85, anchor=None, id="artwork"):
+        """Shrink everything drawn until zoom_end(), to give the scene air. anchor is the point that stays put:
+        the ground line under the feet, or the page edge that a shape runs off. Shapes that leave the page on
+        another side must be drawn long enough to still reach it."""
+        ax, ay = anchor or (self.w / 2, self.h / 2)
+        self.raw(f'<g id="{id}" transform="translate({n(ax * (1 - scale))} {n(ay * (1 - scale))}) scale({scale:g})">')
+        self.level += 1
+        self.page = (ax - ax / scale, ay - ay / scale, ax + (self.w - ax) / scale, ay + (self.h - ay) / scale)
+
+    def zoom_end(self):
+        self.level -= 1
+        self.raw("</g>")
+        self.page = (0, 0, self.w, self.h)
+
     def path(self, d, fill="none", **kw):
         self.raw(f"<path{self._attrs({'id': kw.pop('id', None)})} d=\"{d}\"{self._attrs({'fill': fill, **kw})}/>")
 
@@ -472,7 +488,7 @@ class Doc:
         shade, light = (auto[0] if shade == "auto" else shade), (auto[1] if light == "auto" else light)
         with self.group(id):
             self.path(d, fill, id=f"{id}-fill")
-            f = Form(d, canvas=(self.w, self.h))
+            f = Form(d, canvas=self.page)
             if reach is None:
                 t = max(5, min(150, f.thickness * .8))
                 reach = (t * .75, t * .66)

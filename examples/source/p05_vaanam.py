@@ -45,6 +45,7 @@ Q = [(330, 560), (372, 372), (560, 296), (738, 400), (708, 596), (594, 728), (57
 # ---- 1: seat
 d = slide(0, INDIGO, "கேள்வி கேள். Ask.", "A schoolgirl sits on the tip of a giant yellow question mark.")
 band(d, 0, TEAL)
+d.zoom_out(.88, (600, 1180))
 with d.group("question-mark"):
     d.path(limb([(x + 150, y + 130) for x, y in Q], [128, 134, 138, 138, 134, 126, 116], per=3), SUN, id="hook")
     d.path(circle(722, 1146, 74), SUN, id="dot")
@@ -57,11 +58,13 @@ with d.group("character-girl"):
     f = girl_head(d, (466, 478, 124, 10, True))
     d.path(limb([(484, 506), (420, 560), (330, 520), (262, 450)], [40, 38, 32, 22]), SKIN, id="raised-arm")
     d.path(hand(264, 452, -130, 60, "point"), SKIN, id="raised-hand")
+d.zoom_end()
 words(d, 196, ["கேள்வி கேள்."], "Start by asking.", CREAM, SUN, 142)
 brand(d, CREAM); save(d, "05-education-carousel", "slide-1")
 
 # ---- 2: ear
 d = slide(1, SUN, "முதலில் கவனி. Listen first.", "A large face in profile whose ear is a question mark.")
+d.zoom_out(.86, (430, 1160))
 with d.group("listening-face"):
     skin, f = head(470, 1240, 860, 0)
     d.path(skin, SKIN, id="face")
@@ -71,6 +74,7 @@ with d.group("listening-face"):
     d.path(limb(e, [40, 44, 48, 48, 46, 42, 38]), CREAM, id="question-ear")
     d.path(circle(*f(-6.5, -25), 27), CREAM, id="question-dot-earring")
     happy_face(d, f, INK, size=560, id="expression")
+d.zoom_end()
 band(d, 1, CORAL)
 words(d, 180, ["முதலில் கவனி."], "Then listen, all the way through.", INK, INK, 124)
 brand(d, CREAM)
@@ -80,6 +84,7 @@ save(d, "05-education-carousel", "slide-2")
 d = slide(2, LILAC, "ஆழமாகத் தேடு. Look deeper.", "A girl in a small boat lowers a question-mark fishing hook deep into teal water, toward a large fish.")
 d.path("M0,560C180,530 330,590 540,560C760,530 900,590 1080,556V1300H0Z", TEAL, id="water")
 band(d, 2, INDIGO)
+d.zoom_out(.88, (560, 575))
 with d.group("fish"):
     d.path("M96,872C150,756 330,736 452,858C486,830 520,806 556,800C540,850 540,900 560,948C522,940 486,918 456,892C336,1004 156,988 96,872Z", CORAL, id="fish-body")
     d.path("M250,800C300,850 302,900 252,952", "none", stroke=CREAM, stroke_width=9, stroke_linecap="round", id="fish-gill")
@@ -94,12 +99,14 @@ with d.group("question-hook"):
     q = [(648, 836), (672, 740), (764, 700), (866, 752), (852, 846), (784, 916), (768, 986)]
     d.line("M900,384C930,470 900,600 766,704", CREAM, 5, id="line")
     d.path(limb(q, [40, 48, 52, 52, 50, 46, 40]), SUN, id="hook"); d.path(circle(764, 1048, 30), SUN, id="dot")
+d.zoom_end()
 words(d, 176, ["ஆழமாகத் தேடு."], "Go further down than the first answer.", INK, INK, 116)
 brand(d, CREAM); save(d, "05-education-carousel", "slide-3")
 
 # ---- 4: flight path
 d = slide(3, CORAL, "தவறினால் மீண்டும் முயல். Missed? Try again.", "A girl throws a paper plane whose dashed path loops into a question mark, with earlier crumpled tries on the ground.")
 band(d, 3, SUN)
+d.zoom_out(.9, (540, 1150))
 with d.group("question-flight-path"):
     d.line(spline([(742, 1010), (746, 910), (858, 790), (906, 650), (836, 530), (690, 500), (596, 580)]), CREAM, 12, stroke_dasharray="4 30", id="flight-path")
     p = place(560, 640, 122, 1.25)
@@ -120,12 +127,14 @@ with d.group("character-girl"):
     d.path("M226,690C262,672 306,686 318,716C330,800 352,890 366,960C300,984 212,980 150,952C182,870 196,770 226,690Z", INDIGO, id="dress")
     f = girl_head(d, (280, 700, 122, 8, False))
     d.path(limb([(290, 728), (350, 760), (410, 700), (420, 632)], [44, 40, 32, 22]), SKIN, id="throwing-arm"); d.path(hand(420, 634, -74, 58, "flat"), SKIN, id="throwing-hand")
+d.zoom_end()
 words(d, 170, ["தவறினால்", "மீண்டும் முயல்."], "Missed? Good. Throw it again.", CREAM, CREAM, 112)
 brand(d, INK); save(d, "05-education-carousel", "slide-4")
 
 # ---- 5: plant
 d = slide(4, CREAM, "விடை வளரும். The answer grows.", "The question mark has become a tall plant growing from its own dot, and the girl leans against it reading.")
 band(d, 4, INDIGO)
+d.zoom_out(.88, (560, 1140))
 with d.group("question-plant"):
     q = [(500, 640), (536, 482), (690, 412), (856, 500), (842, 664), (744, 790), (712, 920), (712, 1020)]
     w = [44, 60, 70, 74, 74, 70, 66, 60]
@@ -141,6 +150,7 @@ with d.group("character-girl"):
     f = girl_head(d, (602, 838, 122, 14, True))
     d.path(poly([(392, 900), (470, 936), (470, 1030), (392, 992)]), SUN, id="book-left"); d.path(poly([(470, 936), (544, 898), (544, 990), (470, 1030)]), LILAC, id="book-right")
     d.path(limb([(616, 868), (610, 960), (546, 972)], [44, 40, 24]), SKIN, id="arm"); d.path(hand(548, 972, 184, 48, "grip"), SKIN, id="hand")
+d.zoom_end()
 words(d, 190, ["விடை வளரும்."], "The answer grows with you.", INK, INK, 132)
 with d.group("call-to-action"):
     d.text(M, 1222, "சேர்க்கை நடைபெறுகிறது", 42, SUN, "Anek Tamil", 700, id="cta-ta", lang="ta")

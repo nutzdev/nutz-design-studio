@@ -55,9 +55,9 @@ Share it with the user only if they asked to approve directions, or if the job i
 
 ## Composition
 
-- **One dominant thing.** At thumbnail size, something should own at least a third of the canvas, or be clearly alone in it.
+- **One dominant thing.** At thumbnail size, one thing should be read first. Get there with contrast, colour and empty space around it, not by filling the page. See Framing in SKILL.md.
 - **Build on a gesture.** Give the picture one main line, such as a diagonal, an S-curve or an arch, and let two or three elements follow it. An arm, a road and a river can all be that line.
-- **Use the edges.** Let forms leave the canvas. When everything floats in the middle with equal space around it, the result looks like a template.
+- **Use the edges with a reason.** A road, the ground or an arm may enter from outside, which ties the scene to the page. The subject itself stays whole, with air around it. Avoid the template look by placing it off centre, not by enlarging it.
 - **Active empty space.** Empty areas should have a shape. Look at the background as if it were a cut-out. If it is an even border around the subject, the composition has not been decided.
 - **Reading order in three steps.** First the picture or headline, then the other one, then the detail. If a fourth thing competes, cut it or shrink it.
 - **Vary the scale.** Three sizes of form (large, medium, small) in a ratio near 9:3:1 feels lively. All medium feels flat.

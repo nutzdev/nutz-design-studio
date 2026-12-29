@@ -70,7 +70,7 @@ A second manner beside flat fills. It suits food, drink, retail, music, print on
 
 ## Big and cropped
 
-For a confident, close view, let figures run off the canvas at the knee or shoulder, at 1.5 to 2 times the size that would fit. Join clothing and body into very few large masses.
+This is an exception to the zoomed-out default. Use it when asked, or when closeness is the idea. For a confident, close view, let figures run off the canvas at the knee or shoulder, at 1.5 to 2 times the size that would fit. Join clothing and body into very few large masses.
 
 ## Variety and respect
 

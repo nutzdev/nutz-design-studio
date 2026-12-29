@@ -6,8 +6,9 @@ CREAM, RED, BLUE, INK, SKIN, SKY = "#FFF6E0", "#FF4B2B", "#FFCF24", "#2B1CB0", "
 d = Doc(1080, 1920, "Every lap coaches the next", "A runner in full stride whose trailing leg widens and curves into a running track with lanes.")
 d.background(SKY)
 
-track = [(560, 1010), (420, 1190), (300, 1340), (420, 1560), (800, 1680), (1240, 1700)]
+track = [(560, 1010), (420, 1190), (300, 1340), (420, 1560), (800, 1680), (1300, 1700)]
 tw = [120, 116, 150, 330, 520, 620]
+d.zoom_out(.9, (1080, 1920))
 with d.group("track-leg", transform="translate(0 88)"):
     d.path(limb(track, tw), RED, id="trailing-leg-track")
     for i, o in enumerate((-.3, -.1, .1, .3)):
@@ -30,8 +31,9 @@ with d.group("character-runner", transform="translate(0 88)"):
     d.path(limb([(690, 806), (760, 930), (900, 900), (968, 770)], [74, 66, 54, 38]), SKIN, id="front-arm")
     d.path(hand(966, 772, -66, 84, "grip"), SKIN, id="front-hand")
 
+d.zoom_end()
 with d.group("typography"):
     d.lines(64, 244, ["EVERY LAP", "COACHES", "THE NEXT"], 216, .865, INK, "Big Shoulders", 900, id="headline", tracking=-.01)
-    d.lines(64, 1092, ["Splits, pace and", "effort, read back", "before you’ve", "caught your breath."], 32, 1.26, INK, "Bricolage Grotesque", 600, id="support")
+    d.lines(64, 1128, ["Splits, pace and", "effort, read back", "before you’ve", "caught your breath."], 28, 1.26, INK, "Bricolage Grotesque", 600, id="support")
     d.text(64, 1848, "Lapwing", 44, INK, "Bricolage Grotesque", 800, id="brand")
 save(d, "02-sports-lapwing")

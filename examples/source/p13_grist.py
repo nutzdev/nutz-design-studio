@@ -14,6 +14,7 @@ def outlined(path, id, fill=PAPER):
     d.path(path, fill, id=id, stroke=INK, stroke_width=W, stroke_linejoin="round")
 
 
+d.zoom_out(.9, (540, 1130))
 with d.group("lifter", transform="translate(0 -56)"):
     for sgn, side in ((-1, "left"), (1, "right")):
         X = lambda v: 540 + sgn * v
@@ -43,6 +44,7 @@ with d.group("lettering-as-load", transform="translate(0 -56)"):
         slope = math.degrees(math.atan2(bar(cx + 40) - bar(cx - 40), 80))
         cy = bar(cx) - 15
         d.text(cx, cy, ch, S, INK, F, 900, id=f"letter-{i+1}-{ch.lower()}", anchor="middle", transform=f"rotate({n(slope)} {n(cx)} {n(cy)})")
+d.zoom_end()
 with d.group("typography"):
     d.text(60, 1290, "Coffee helps.", 78, INK, F, 900, id="headline")
     d.text(1020, 1290, "Grist", 78, INK, F, 900, id="brand", anchor="end")

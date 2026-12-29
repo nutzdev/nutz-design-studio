@@ -9,6 +9,7 @@ with d.group("scenery"):
     d.path(circle(812, 112, 70), MUSTARD, id="moon")
     d.path(spline([(-40, 800), (260, 752), (620, 790), (980, 760), (1330, 744), (1660, 790), (1660, 1200), (-40, 1200)], True, .28), MOSS, id="ground")
 
+d.zoom_out(.86, (800, 830))
 with d.group("bubble-left"):
     d.path("M62,250C60,140 128,92 236,92C352,90 424,138 424,250L426,420C426,520 372,566 282,574C276,664 238,744 150,806C176,730 176,650 168,570C96,552 60,506 60,420Z", MINT, id="bubble-left-body")
     for i, (y, w) in enumerate(((236, 214), (308, 150), (380, 186))):
@@ -56,4 +57,5 @@ with d.group("phone"):
     f = place(612, 846, -9, 1)
     d.path(poly(mapped(f, [(-52, -16), (52, -16), (62, 14), (-60, 14)])), INK, id="phone-body")
     d.path(poly(mapped(f, [(-42, -10), (42, -10), (49, 7), (-48, 7)])), CREAM, id="phone-screen")
+d.zoom_end()
 save(d, "03-whatsapp-automation")

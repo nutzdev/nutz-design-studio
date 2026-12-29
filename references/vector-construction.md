@@ -45,6 +45,7 @@ d.save("potter.svg")
 | `blob`, `leaf`, `arc_ring`, `circle`, `rect`, `poly` | Basic forms |
 | `grain`, `Doc.shaded` | Speckled shading that follows a form, as vector paths |
 | `head`, `hair`, `hand`, `shoe` | Starting forms for figures |
+| `d.zoom_out(scale, anchor)`, `d.zoom_end()` | Shrink a scene to give it air, keeping one point fixed |
 | `place(x, y, angle, scale, flip)` | Rotate or mirror a prop without nested transforms |
 
 The kit supplies forms, not finished characters. If several pieces start to share the same head and shoe, redraw them.

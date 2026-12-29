@@ -152,13 +152,13 @@ scripts/
   font_kit.py         font registry, coverage, measuring, fitting
   render.py           PNG, WebP, PDF
   validate_svg.py     file health
-  review_layout.py    clipping, collisions, contrast, margins, brightness, carousel consistency
+  review_layout.py    clipping, collisions, contrast, margins, brightness, framing, carousel consistency
   outline_text.py     live type to paths, with correct shaping
   contact_sheet.py    see a set together
   brand_config.py     brand file and contrast table
 assets/               fonts with licences, example brand file
 examples/             gallery, build scripts, prompts
-tests/                41 tests, activation prompts, testing report
+tests/                43 tests, activation prompts, testing report
 ```
 
 ## Known limits

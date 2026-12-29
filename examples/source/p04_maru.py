@@ -5,10 +5,11 @@ from common import *
 GOLD, TEAL, RED, CREAM, INK, SKIN, BLUSH = "#FFD02E", "#087F86", "#FF3F3A", "#FFF8E4", "#2B1E9A", "#C27245", "#FF9EC0"
 d = Doc(1240, 1754, "Feeling fine isn't a reading", "A person calmly waters a plant while the garden hose behind them swells into a huge red bulge, a picture of high blood pressure without symptoms.", bleed=24)
 d.background(GOLD)
-hose = [(1300, 520), (1080, 640), (800, 750), (430, 830), (180, 990), (190, 1270), (420, 1370), (700, 1330), (900, 1252)]
-hw = [46, 46, 46, 46, 46, 46, 46, 46, 42]
+hose = [(1500, 440), (1300, 520), (1080, 640), (800, 750), (430, 830), (180, 990), (190, 1270), (420, 1370), (700, 1330), (900, 1252)]
+hw = [46, 46, 46, 46, 46, 46, 46, 46, 46, 42]
 with d.group("ground"):
     d.path(rect(-24, 1530, 1288, 248), TEAL, id="ground-shape")
+d.zoom_out(.88, (1100, 1560))
 with d.group("hose"):
     d.path(limb(hose, hw, per=3), TEAL, id="hose-body")
     bulge = [(1090, 636), (800, 750), (500, 814)]
@@ -38,6 +39,7 @@ with d.group("plant"):
     d.path(limb([(1112, 1534), (1106, 1470), (1116, 1410)], [16, 13, 9]), INK, id="stem")
     for i, (y, L, a) in enumerate(((1500, 82, -28), (1486, 86, -154), (1446, 66, -40), (1440, 62, -138), (1414, 56, -88))):
         d.path(leaf(1110, y, L, a, .46), TEAL if i % 2 == 0 else INK, id=f"leaf-{i+1}")
+d.zoom_end()
 with d.group("typography"):
     d.lines(84, 252, ["Feeling fine", "isn’t a reading."], 206, .9, INK, "Instrument Serif", id="headline", tracking=-.02)
     d.lines(84, 1624, ["High blood pressure usually has no symptoms.", "A cuff check takes a few minutes. Ask for one."], 34, 1.3, CREAM, "Instrument Sans", 500, id="support")
